@@ -1,7 +1,7 @@
 <!--
 Into development (squash-merged): the PR title becomes the commit, so it must be
 a Conventional Commit; it decides the next release's version.
-Release PR development -> master (merge commit): the title is free; every commit
+Release PR development -> master (repo owner only, merge commit): the title is free; every commit
 in it must be a Conventional Commit (the `commits` check).
   feat: ...            -> minor
   fix: / perf: ...     -> patch

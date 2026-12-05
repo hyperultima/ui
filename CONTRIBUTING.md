@@ -9,8 +9,8 @@ Open the repo in the dev container (VS Code: *Reopen in Container*), or use Node
 ## Branches and pull requests
 
 - Work gathers on **`development`**. Open your PR **into `development`**; it is squash-merged, so its **title becomes the commit**.
-- `master` holds released code only. The maintainer releases by merging `development` into `master` with a merge commit; that publishes to npm.
-- Every PR needs the code owner's approval and green checks (`ci`, plus `pr-title` into `development` or `commits` into `master`).
+- `master` holds released code only. Only the repo owner releases, by a PR from `development` into `master` merged with a merge commit; that publishes to npm and updates the [showcase](https://hyperultima.github.io/ui/). PRs into `master` from anyone else, or from another branch, fail the `release-pr` check.
+- Every PR needs the code owner's approval and green checks (`ci`, plus `pr-title` into `development`, or `commits` and `release-pr` into `master`).
 
 ## Commit messages and PR titles
 

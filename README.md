@@ -2,6 +2,8 @@
 
 Hyperultima's Angular UI kit: the [Spartan UI](https://www.spartan.ng) helm components and the base theme, published as one package, plus a showcase app that lists every component with live examples and links to the Spartan docs.
 
+**Showcase:** https://hyperultima.github.io/ui/ (every component with live examples, deployed from `master`).
+
 The helm code is what the Spartan CLI generates (Spartan 1.9.0, `nova` style), unchanged except for the import path (`@spartan-ng/helm/*` → `@hyperultima/ui/*`), so an app that generated its own copies can switch to this package.
 
 ## Layout
@@ -72,7 +74,7 @@ Published publicly to npmjs.com as [`@hyperultima/ui`](https://www.npmjs.com/pac
 Releases are published by GitHub Actions only, never from a machine:
 
 1. Work gathers on `development`: commit there directly, or squash-merge feature PRs into it (the PR title becomes the commit). Every commit message is a [Conventional Commit](https://www.conventionalcommits.org); CI checks them (`commits`, `pr-title`).
-2. To release, open a PR from `development` into `master` and merge it with a **merge commit** (not squash: the commits on `development` must land unchanged, and the next release PR then shows only the new commits).
+2. To release, the repo owner opens a PR from `development` into `master` (the `release-pr` check rejects anyone else's) and merge it with a **merge commit** (not squash: the commits on `development` must land unchanged, and the next release PR then shows only the new commits).
 3. On merge, [`release.yml`](.github/workflows/release.yml) runs CI, then works out the version from the commits since the last `v*` tag ([`scripts/version.mjs`](scripts/version.mjs)):
 
    | Commits since the last release | Bump |

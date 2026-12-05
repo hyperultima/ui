@@ -1,6 +1,6 @@
 # @hyperultima/ui
 
-Hyperultima's shared Angular UI kit: [Spartan UI](https://www.spartan.ng) helm components and the base theme. Each component is a secondary entry point, so an app only bundles what it imports.
+Hyperultima's shared Angular UI kit: [Spartan UI](https://www.spartan.ng) helm components and the base theme. Each component is a secondary entry point, so an app only bundles what it imports. Browse them with live examples at https://hyperultima.github.io/ui/.
 
 ## Install
 
