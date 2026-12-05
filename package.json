@@ -3,6 +3,9 @@
   "private": true,
   "license": "MIT",
   "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "ng": "ng",

@@ -22,6 +22,8 @@ It is one Angular CLI workspace (`angular.json` at the root, projects `ui` and `
 
 ## Develop
 
+Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) (branch flow, commit messages, checks). Security reports: [SECURITY.md](SECURITY.md).
+
 Open the folder in the dev container (VS Code: *Reopen in Container*), or use Node 24 and pnpm on the host.
 
 | Command | What it does |
