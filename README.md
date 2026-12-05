@@ -32,6 +32,7 @@ Open the folder in the dev container (VS Code: *Reopen in Container*), or use No
 | `pnpm run package` | build and pack `dist/hyperultima-ui-<version>.tgz` |
 | `pnpm check` | every entry point has `ng-package.json`, a path alias and a registry entry (`--fix` writes the first two) |
 | `pnpm lint` / `pnpm test` | ESLint / Vitest for the showcase |
+| `pnpm test:consumer` | after `pnpm build`: install the packed tarball into [`tests/consumer`](tests/consumer) outside the repo, build it and run its spec |
 | `pnpm spartan:add` | add or regenerate Spartan components into `packages/ui` |
 
 VS Code: *Showcase: Serve + Chrome* (F5) starts the showcase and opens Chrome; tasks cover build, package, check, lint and test.
@@ -41,7 +42,7 @@ VS Code: *Showcase: Serve + Chrome* (F5) starts the showcase and opens Chrome; t
 1. `pnpm spartan:add` and pick the component. `components.json` points the Spartan CLI at `packages/ui` with the `@hyperultima/ui` alias, so it writes the component there and adds the path alias.
 2. `pnpm check --fix` adds the `ng-package.json` the CLI doesn't create.
 3. Add an entry to `COMPONENTS` in `apps/showcase/src/app/common/registry/registry.ts` and a demo in `apps/showcase/src/app/demos/<name>.demo.ts`. Keep the demo's template in a `const` and pass it as both `template` and `code`, so the code shown is the code that runs.
-4. `pnpm check && pnpm build && pnpm test`, then bump `version` in `packages/ui/package.json`.
+4. `pnpm check && pnpm build && pnpm test && pnpm test:consumer`, then open a PR titled `feat: add <name>` (the release picks the version from it).
 
 Updating Spartan: bump `@spartan-ng/brain` and `@spartan-ng/cli` in the root `package.json` and the peer range in `packages/ui/package.json` together, regenerate with `pnpm spartan:add`, and check every page of the showcase.
 
