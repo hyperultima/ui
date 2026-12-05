@@ -5,7 +5,7 @@ Hyperultima's shared Angular UI kit: [Spartan UI](https://www.spartan.ng) helm c
 ## Install
 
 ```sh
-pnpm add @hyperultima/ui @spartan-ng/brain@1.9.0 @angular/cdk @ng-icons/core @ng-icons/lucide \
+pnpm add @hyperultima/ui @spartan-ng/brain @angular/cdk @ng-icons/core @ng-icons/lucide \
   class-variance-authority clsx tailwind-merge
 pnpm add -D tailwindcss @tailwindcss/postcss tw-animate-css
 ```
