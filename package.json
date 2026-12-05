@@ -16,6 +16,7 @@
     "lint": "ng lint showcase",
     "test": "ng test showcase",
     "format": "prettier --write \"apps/**/*.{ts,html,css}\" \"scripts/**/*.mjs\"",
+    "version:next": "node scripts/version.mjs next",
     "format:check": "prettier --check \"apps/**/*.{ts,html,css}\" \"scripts/**/*.mjs\""
   },
   "dependencies": {

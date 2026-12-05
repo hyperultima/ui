@@ -1,7 +1,9 @@
 # Publishes @hyperultima/ui to npm when a PR is merged into master (the master
-# ruleset only allows changes through PRs). Publishes only if the version in
-# packages/ui/package.json isn't on npm yet, so merges without a version bump
-# are a no-op. Then tags the commit v<version> and creates a GitHub release.
+# ruleset only allows changes through PRs). The version comes from the
+# Conventional Commits since the latest v* tag (scripts/version.mjs): feat ->
+# minor, fix/perf/revert -> patch, `!` or BREAKING CHANGE -> major (minor below
+# 1.0.0), anything else -> no release. Nothing is committed back to master: the
+# version is written into dist/ui at publish time and recorded as the git tag.
 #
 # npm auth: trusted publishing (OIDC, no token) once it is configured for this
 # workflow on npmjs.com; until then, an NPM_TOKEN repository secret.
@@ -31,6 +33,8 @@ jobs:
       id-token: write # npm trusted publishing and provenance
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # all commits and tags, to compute the version
 
       - uses: pnpm/action-setup@v4
 
@@ -40,27 +44,35 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
 
-      # Trusted publishing needs npm 11.5.1 or later
-      - run: npm install -g npm@latest
-
-      - name: Version to publish
+      - name: Next version
         id: version
         run: |
+          version=$(node scripts/version.mjs next)
           name=$(node -p "require('./packages/ui/package.json').name")
-          version=$(node -p "require('./packages/ui/package.json').version")
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          if npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "::notice::$name@$version is already on npm; bump packages/ui/package.json to release."
+          if [ -z "$version" ]; then
+            echo "::notice::No feat, fix, perf, revert or breaking commits since the last release; nothing to publish."
             echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "::error::$name@$version is already on npm but has no v$version tag; tag it to continue."
+            exit 1
           else
+            echo "::notice::Releasing $name@$version"
+            echo "version=$version" >> "$GITHUB_OUTPUT"
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # Trusted publishing needs npm 11.5.1 or later
+      - if: steps.version.outputs.publish == 'true'
+        run: npm install -g npm@latest
 
       - if: steps.version.outputs.publish == 'true'
         run: pnpm install --frozen-lockfile
 
-      - if: steps.version.outputs.publish == 'true'
-        run: pnpm build
+      - name: Build
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          pnpm build
+          node scripts/version.mjs set "${{ steps.version.outputs.version }}"
 
       - name: Publish to npm
         if: steps.version.outputs.publish == 'true'

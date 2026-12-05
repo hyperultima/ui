@@ -30,7 +30,8 @@ import pkg from '../../../../../../packages/ui/package.json';
 })
 export class OverviewComponent {
   protected readonly pkg = PACKAGE;
-  protected readonly version = pkg.version;
+  /** Released version; the source manifest holds a placeholder (versions come from git tags). */
+  protected readonly version = pkg.version.endsWith('-development') ? undefined : pkg.version;
   protected readonly brain = pkg.peerDependencies['@spartan-ng/brain'];
   protected readonly categories = CATEGORIES;
   protected readonly docsUrl = docsUrl;

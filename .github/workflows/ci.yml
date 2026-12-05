@@ -1,11 +1,12 @@
 # Runs on every pull request, on pushes to development, and from release.yml
 # before publishing (master pushes run it there, not here).
-# The job name `ci` is the status check to require in the master ruleset.
+# The jobs `pr-title` and `ci` are the status checks to require in the master ruleset.
 name: CI
 
 on:
   pull_request:
     branches: [master, development]
+    types: [opened, edited, synchronize, reopened] # edited: re-check a renamed title
   push:
     branches: [development]
   workflow_call:
@@ -18,6 +19,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Squash merges use the PR title as the commit on master, and release.yml
+  # versions from those commits, so the title must be a Conventional Commit.
+  pr-title:
+    name: pr-title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/version.mjs lint "$TITLE"
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+
   ci:
     name: ci
     runs-on: ubuntu-latest

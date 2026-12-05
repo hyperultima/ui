@@ -68,8 +68,17 @@ Published publicly to npmjs.com as [`@hyperultima/ui`](https://www.npmjs.com/pac
 
 Releases are published by GitHub Actions only, never from a machine:
 
-1. In a PR, bump `version` in `packages/ui/package.json` (a published version can't be reused).
-2. Merge the PR into `master`. [`release.yml`](.github/workflows/release.yml) runs CI, and if that version isn't on npm yet, builds and publishes it with provenance, then tags `v<version>` and creates a GitHub release. A merge without a version bump publishes nothing.
+1. Write commits and PR titles as [Conventional Commits](https://www.conventionalcommits.org) (CI checks PR titles) and squash-merge PRs into `master`.
+2. On merge, [`release.yml`](.github/workflows/release.yml) runs CI, then works out the version from the commits since the last `v*` tag ([`scripts/version.mjs`](scripts/version.mjs)):
+
+   | Commits since the last release | Bump |
+   | --- | --- |
+   | any `!` (e.g. `feat!:`), or a `BREAKING CHANGE:` footer | major (minor while below 1.0.0) |
+   | `feat:` | minor |
+   | `fix:`, `perf:`, `revert:` | patch |
+   | only `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `build:`, `style:` | no release |
+
+   It builds, publishes to npm with provenance, tags `v<version>` and creates a GitHub release. Nothing is committed back: git tags are the version history, and `packages/ui/package.json` keeps the placeholder `0.0.0-development`. `pnpm version:next` shows what the next release would be.
 
 npm auth: trusted publishing (npmjs.com → package settings → Trusted publisher → GitHub Actions, `hyperultima/ui`, workflow `release.yml`), or an `NPM_TOKEN` repository secret until that is set up.
 
