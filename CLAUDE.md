@@ -25,7 +25,7 @@
 ## Rules
 
 - Adding a component: `pnpm spartan:add` → `pnpm check --fix` → registry entry + demo → `pnpm check && pnpm build && pnpm test && pnpm test:consumer`. Don't edit the version: it is `0.0.0-development` in the repo and set from Conventional Commits at release (`scripts/version.mjs`).
-- The brain peer range (`packages/ui/package.json`, `^1.9.0`) must cover every brain version the helm code is known to work with: 1.9 (Vanguard) and 1.11 (the other apps). The root `package.json` pins the newest one (`@spartan-ng/brain` and `@spartan-ng/cli` in step), so the showcase and tests run against it. Raise the range's floor only when the helm code needs a newer brain.
+- The brain peer range (`packages/ui/package.json`, `^1.9.0`) must cover every brain version the helm code is known to work with: 1.9 (Lanyard) and 1.11 (the other apps). The root `package.json` pins the newest one (`@spartan-ng/brain` and `@spartan-ng/cli` in step), so the showcase and tests run against it. Raise the range's floor only when the helm code needs a newer brain.
 - Peer dependencies: anything the helm code imports (Angular, CDK, brain, ng-icons, cva, clsx, tailwind-merge, tailwindcss, tw-animate-css) is a peer, never a dependency (only `tslib` is).
 - Showcase conventions: `components/<name>/<name>.component.{ts,html}`, app-wide services in `common/services/<name>/`, use `hlm` components rather than hand-rolled UI, doc comment on every function / class, Prettier (single quotes, width 100).
 - Link to Spartan docs as `https://www.spartan.ng/components/<slug>` (all current slugs exist there); don't invent anchors.
