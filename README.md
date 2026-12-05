@@ -42,7 +42,7 @@ VS Code: *Showcase: Serve + Chrome* (F5) starts the showcase and opens Chrome; t
 1. `pnpm spartan:add` and pick the component. `components.json` points the Spartan CLI at `packages/ui` with the `@hyperultima/ui` alias, so it writes the component there and adds the path alias.
 2. `pnpm check --fix` adds the `ng-package.json` the CLI doesn't create.
 3. Add an entry to `COMPONENTS` in `apps/showcase/src/app/common/registry/registry.ts` and a demo in `apps/showcase/src/app/demos/<name>.demo.ts`. Keep the demo's template in a `const` and pass it as both `template` and `code`, so the code shown is the code that runs.
-4. `pnpm check && pnpm build && pnpm test && pnpm test:consumer`, then open a PR titled `feat: add <name>` (the release picks the version from it).
+4. `pnpm check && pnpm build && pnpm test && pnpm test:consumer`, then commit as `feat: add <name>` on `development` (or a PR into it with that title).
 
 Updating Spartan: bump `@spartan-ng/brain` and `@spartan-ng/cli` in the root `package.json` and the peer range in `packages/ui/package.json` together, regenerate with `pnpm spartan:add`, and check every page of the showcase.
 
@@ -69,8 +69,9 @@ Published publicly to npmjs.com as [`@hyperultima/ui`](https://www.npmjs.com/pac
 
 Releases are published by GitHub Actions only, never from a machine:
 
-1. Write commits and PR titles as [Conventional Commits](https://www.conventionalcommits.org) (CI checks PR titles) and squash-merge PRs into `master`.
-2. On merge, [`release.yml`](.github/workflows/release.yml) runs CI, then works out the version from the commits since the last `v*` tag ([`scripts/version.mjs`](scripts/version.mjs)):
+1. Work gathers on `development`: commit there directly, or squash-merge feature PRs into it (the PR title becomes the commit). Every commit message is a [Conventional Commit](https://www.conventionalcommits.org); CI checks them (`commits`, `pr-title`).
+2. To release, open a PR from `development` into `master` and merge it with a **merge commit** (not squash: the commits on `development` must land unchanged, and the next release PR then shows only the new commits).
+3. On merge, [`release.yml`](.github/workflows/release.yml) runs CI, then works out the version from the commits since the last `v*` tag ([`scripts/version.mjs`](scripts/version.mjs)):
 
    | Commits since the last release | Bump |
    | --- | --- |

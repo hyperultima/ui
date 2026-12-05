@@ -1,6 +1,10 @@
 # Runs on every pull request, on pushes to development, and from release.yml
 # before publishing (master pushes run it there, not here).
-# The jobs `pr-title` and `ci` are the status checks to require in the master ruleset.
+#
+# Branch flow: feature PRs squash-merge into development (the PR title becomes
+# the commit: `pr-title`); development is released by a merge-commit PR into
+# master, which keeps every commit, and release.yml versions from them
+# (`commits`). Required checks: master `ci` + `commits`; development `ci` + `pr-title`.
 name: CI
 
 on:
@@ -19,11 +23,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Squash merges use the PR title as the commit on master, and release.yml
-  # versions from those commits, so the title must be a Conventional Commit.
+  # PRs into development are squash-merged: the title is the commit that lands.
   pr-title:
     name: pr-title
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.base_ref == 'development'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -31,6 +34,30 @@ jobs:
       - run: node scripts/version.mjs lint "$TITLE"
         env:
           TITLE: ${{ github.event.pull_request.title }}
+
+  # Every commit that lands on development (direct pushes) or is released to
+  # master (merge-commit PRs) must be a Conventional Commit: they set the version.
+  commits:
+    name: commits
+    if: >-
+      (github.event_name == 'pull_request' && github.base_ref == 'master') ||
+      github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Lint commit messages
+        env:
+          FROM: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          TO: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.event.after }}
+        run: |
+          if ! git cat-file -e "$FROM^{commit}" 2>/dev/null; then
+            echo "::notice::No earlier commit to compare with (new branch or force push); checking the last commit only."
+            FROM="$TO~1"
+          fi
+          node scripts/version.mjs lint-commits "$FROM" "$TO"
 
   ci:
     name: ci

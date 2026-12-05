@@ -6,6 +6,8 @@
  *
  *   node scripts/version.mjs next          next version, or nothing if no release is due
  *   node scripts/version.mjs lint "<msg>"  exit 1 unless <msg> is a Conventional Commit header
+ *   node scripts/version.mjs lint-commits <from> <to>
+ *                                          exit 1 unless every non-merge commit in from..to is one
  *   node scripts/version.mjs set <version> write <version> into dist/ui/package.json
  *
  * Bump rules, from the commits since the latest v* tag (merge commits skipped):
@@ -95,8 +97,19 @@ function set(version) {
   writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n');
 }
 
+/** Non-merge commits in `from..to` whose header isn't a Conventional Commit, as `sha subject`. */
+function badCommits(from, to) {
+  const log = git('log', '--no-merges', '--format=%h%x09%s', `${from}..${to}`);
+  return log
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => line.split('\t'))
+    .filter(([, subject]) => !HEADER.test(subject.trim()))
+    .map(([sha, subject]) => `${sha} ${subject}`);
+}
+
 /** CLI entry point; see the file comment for the commands. */
-function main([command, arg]) {
+function main([command, arg, arg2]) {
   if (command === 'next') {
     const version = next();
     if (version) console.log(version);
@@ -108,10 +121,23 @@ function main([command, arg]) {
       );
       process.exit(1);
     }
+  } else if (command === 'lint-commits') {
+    const bad = badCommits(arg, arg2);
+    if (bad.length) {
+      console.error(
+        `Commits that aren't Conventional Commits (reword them, e.g. git rebase -i):\n` +
+          bad.map((c) => `  ${c}`).join('\n') +
+          `\nExpected <type>[(scope)][!]: <summary>, type one of ${TYPES.join(', ')}.`,
+      );
+      process.exit(1);
+    }
+    console.log(`All commits in ${arg}..${arg2} are Conventional Commits.`);
   } else if (command === 'set') {
     set(arg);
   } else {
-    console.error('Usage: node scripts/version.mjs next | lint "<message>" | set <version>');
+    console.error(
+      'Usage: node scripts/version.mjs next | lint "<message>" | lint-commits <from> <to> | set <version>',
+    );
     process.exit(2);
   }
 }

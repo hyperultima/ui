@@ -1,8 +1,9 @@
-# Publishes @hyperultima/ui to npm when a PR is merged into master (the master
-# ruleset only allows changes through PRs). The version comes from the
-# Conventional Commits since the latest v* tag (scripts/version.mjs): feat ->
-# minor, fix/perf/revert -> patch, `!` or BREAKING CHANGE -> major (minor below
-# 1.0.0), anything else -> no release. Nothing is committed back to master: the
+# Publishes @hyperultima/ui to npm when the development -> master release PR
+# is merged (with a merge commit; the master ruleset only allows changes
+# through PRs). The version comes from the Conventional Commits since the
+# latest v* tag (scripts/version.mjs): feat -> minor, fix/perf/revert -> patch,
+# `!` or BREAKING CHANGE -> major (minor below 1.0.0), anything else -> no
+# release. Nothing is committed back to master: the
 # version is written into dist/ui at publish time and recorded as the git tag.
 #
 # npm auth: trusted publishing (OIDC, no token) once it is configured for this
