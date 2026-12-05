@@ -1,0 +1,16 @@
+{
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.preview.editor"
+  },
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+  "explorer.compactFolders": false,
+  "js/ts.suggest.paths": false,
+  "search.exclude": { "**/dist": true, "**/.angular": true },
+  "cSpell.words": ["autocomplete", "Hyperultima", "hlm", "helm", "lucide", "packagr", "spartan", "sonner"]
+}

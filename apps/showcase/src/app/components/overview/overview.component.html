@@ -1,0 +1,93 @@
+<section class="mb-8 space-y-3">
+  <div class="flex flex-wrap items-center gap-2">
+    <h1 class="text-3xl font-semibold tracking-tight">{{ pkg }}</h1>
+    <span hlmBadge variant="secondary">v{{ version }}</span>
+    <span hlmBadge variant="outline">Spartan brain {{ brain }}</span>
+  </div>
+  <p class="text-muted-foreground max-w-2xl">
+    Hyperultima's Angular UI kit: Spartan UI helm components and the base theme in one package. Pick
+    a component to see it live, copy the code, or open its Spartan docs.
+  </p>
+  <a hlmBtn size="sm" routerLink="/getting-started">Use it in an app</a>
+</section>
+
+<section class="mb-8 grid gap-4 sm:grid-cols-3">
+  @for (s of stats; track s.label) {
+    <div hlmCard>
+      <div hlmCardHeader>
+        <p hlmCardDescription>{{ s.label }}</p>
+        <p hlmCardTitle class="text-3xl tabular-nums">{{ s.value }}</p>
+      </div>
+    </div>
+  }
+</section>
+
+<section class="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+  <div hlmInputGroup class="lg:max-w-xs">
+    <div hlmInputGroupAddon>
+      <ng-icon name="lucideSearch" />
+    </div>
+    <input
+      hlmInputGroupInput
+      type="search"
+      placeholder="Search components"
+      aria-label="Search components"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+  </div>
+  <hlm-toggle-group
+    type="single"
+    variant="outline"
+    size="sm"
+    [nullable]="false"
+    [value]="category()"
+    (valueChange)="pick($event)"
+    class="flex-wrap"
+    aria-label="Category"
+  >
+    <button hlmToggleGroupItem value="all">All</button>
+    @for (c of categories; track c) {
+      <button hlmToggleGroupItem [value]="c">{{ c }} · {{ count(c) }}</button>
+    }
+  </hlm-toggle-group>
+</section>
+
+@if (filtered().length) {
+  <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    @for (c of filtered(); track c.slug) {
+      <div hlmCard class="hover:border-foreground/20 transition-colors">
+        <div hlmCardHeader>
+          <h2 hlmCardTitle>
+            <a [routerLink]="['/components', c.slug]" class="hover:underline">{{ c.name }}</a>
+          </h2>
+          <p hlmCardDescription>{{ c.description }}</p>
+          <div hlmCardAction>
+            <span hlmBadge variant="secondary">{{ c.category }}</span>
+          </div>
+        </div>
+        <div hlmCardContent class="mt-auto">
+          <code class="text-muted-foreground text-xs">{{ pkg }}/{{ c.slug }}</code>
+        </div>
+        <div hlmCardFooter class="gap-2">
+          <a hlmBtn size="sm" variant="outline" [routerLink]="['/components', c.slug]">
+            {{ c.demos ? 'Examples' : 'Details' }}
+          </a>
+          @if (c.docs) {
+            <a hlmBtn size="sm" variant="ghost" [href]="docsUrl(c)" target="_blank" rel="noopener">
+              Spartan docs <ng-icon name="lucideExternalLink" />
+            </a>
+          }
+        </div>
+      </div>
+    }
+  </section>
+} @else {
+  <div hlmEmpty class="border">
+    <div hlmEmptyHeader>
+      <div hlmEmptyMedia variant="icon"><ng-icon name="lucideSearch" /></div>
+      <div hlmEmptyTitle>No components match</div>
+      <div hlmEmptyDescription>Try another name or pick "All".</div>
+    </div>
+  </div>
+}

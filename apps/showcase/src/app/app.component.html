@@ -1,0 +1,108 @@
+<div hlmSidebarWrapper>
+  <hlm-sidebar>
+    <hlm-sidebar-header>
+      <a routerLink="/" class="flex items-center gap-2 px-2 py-1.5">
+        <span
+          class="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-md"
+        >
+          <ng-icon name="lucideBlocks" />
+        </span>
+        <span class="grid leading-tight">
+          <span class="text-sm font-semibold">{{ pkg }}</span>
+          <span class="text-muted-foreground text-xs">Component library</span>
+        </span>
+      </a>
+    </hlm-sidebar-header>
+
+    <hlm-sidebar-content>
+      <div hlmSidebarGroup>
+        <ul hlmSidebarMenu>
+          <li hlmSidebarMenuItem>
+            <a
+              hlmSidebarMenuButton
+              routerLink="/"
+              routerLinkActive
+              [routerLinkActiveOptions]="{ exact: true }"
+              #overview="routerLinkActive"
+              [isActive]="overview.isActive"
+            >
+              <ng-icon name="lucideLayoutGrid" />
+              <span>Overview</span>
+            </a>
+          </li>
+          <li hlmSidebarMenuItem>
+            <a
+              hlmSidebarMenuButton
+              routerLink="/getting-started"
+              routerLinkActive
+              #start="routerLinkActive"
+              [isActive]="start.isActive"
+            >
+              <ng-icon name="lucideBookOpen" />
+              <span>Getting started</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      @for (group of groups; track group.category) {
+        <div hlmSidebarGroup>
+          <div hlmSidebarGroupLabel>{{ group.category }}</div>
+          <div hlmSidebarGroupContent>
+            <ul hlmSidebarMenu>
+              @for (item of group.items; track item.slug) {
+                <li hlmSidebarMenuItem>
+                  <a
+                    hlmSidebarMenuButton
+                    [routerLink]="['/components', item.slug]"
+                    routerLinkActive
+                    #rla="routerLinkActive"
+                    [isActive]="rla.isActive"
+                  >
+                    <span>{{ item.name }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </hlm-sidebar-content>
+  </hlm-sidebar>
+
+  <main hlmSidebarInset>
+    <header
+      class="bg-background/80 sticky top-0 z-10 flex h-12 items-center justify-between border-b px-4 backdrop-blur"
+    >
+      <button hlmSidebarTrigger><span class="sr-only">Toggle sidebar</span></button>
+      <div class="flex items-center gap-1">
+        <a
+          hlmBtn
+          variant="ghost"
+          size="sm"
+          [href]="spartan.components"
+          target="_blank"
+          rel="noopener"
+        >
+          Spartan docs <ng-icon name="lucideExternalLink" />
+        </a>
+        <button
+          hlmBtn
+          variant="ghost"
+          size="icon"
+          hlmTooltip="Toggle theme"
+          aria-label="Toggle theme"
+          (click)="theme.toggle()"
+        >
+          <!-- ng-icon's unlayered :host { display } beats Tailwind's layered utilities, so toggle wrappers -->
+          <span class="contents dark:hidden"><ng-icon name="lucideMoon" /></span>
+          <span class="hidden dark:contents"><ng-icon name="lucideSun" /></span>
+        </button>
+      </div>
+    </header>
+    <div class="mx-auto w-full max-w-6xl p-4 md:p-8">
+      <router-outlet />
+    </div>
+  </main>
+</div>
+<hlm-toaster />

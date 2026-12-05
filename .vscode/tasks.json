@@ -1,0 +1,75 @@
+{
+  // For more information, visit: https://go.microsoft.com/fwlink/?LinkId=733558
+  // The showcase is a background task: its problem matcher tells VS Code when
+  // it is ready, so the launch configuration can open Chrome after it.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "pnpm: showcase serve",
+      "detail": "ng serve on http://localhost:4400 (compiles packages/ui from source)",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dev"],
+      "isBackground": true,
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "angular",
+        "pattern": { "regexp": "^\\s*(ERROR|WARNING)\\s+(.*)$", "severity": 1, "message": 2 },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Building|Changes detected",
+          "endsPattern": "Application bundle generation (complete|failed)"
+        }
+      }
+    },
+    {
+      "label": "pnpm: build package",
+      "detail": "ng-packagr build of @hyperultima/ui into dist/ui",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["build"],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "pnpm: package tarball",
+      "detail": "Build and pack dist/hyperultima-ui-<version>.tgz",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "package"],
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "pnpm: check entry points",
+      "detail": "ng-package.json, path aliases and showcase registry in step",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["check"],
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "pnpm: showcase test",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["test", "--watch=false"],
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "pnpm: lint",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["lint"],
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    }
+  ]
+}

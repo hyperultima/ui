@@ -1,0 +1,148 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "paths": {
+      "@hyperultima/ui": [
+        "./packages/ui/src/index.ts"
+      ],
+      "@hyperultima/ui/accordion": [
+        "./packages/ui/accordion/src/index.ts"
+      ],
+      "@hyperultima/ui/autocomplete": [
+        "./packages/ui/autocomplete/src/index.ts"
+      ],
+      "@hyperultima/ui/avatar": [
+        "./packages/ui/avatar/src/index.ts"
+      ],
+      "@hyperultima/ui/badge": [
+        "./packages/ui/badge/src/index.ts"
+      ],
+      "@hyperultima/ui/breadcrumb": [
+        "./packages/ui/breadcrumb/src/index.ts"
+      ],
+      "@hyperultima/ui/button": [
+        "./packages/ui/button/src/index.ts"
+      ],
+      "@hyperultima/ui/calendar": [
+        "./packages/ui/calendar/src/index.ts"
+      ],
+      "@hyperultima/ui/card": [
+        "./packages/ui/card/src/index.ts"
+      ],
+      "@hyperultima/ui/checkbox": [
+        "./packages/ui/checkbox/src/index.ts"
+      ],
+      "@hyperultima/ui/collapsible": [
+        "./packages/ui/collapsible/src/index.ts"
+      ],
+      "@hyperultima/ui/context-menu": [
+        "./packages/ui/context-menu/src/index.ts"
+      ],
+      "@hyperultima/ui/date-picker": [
+        "./packages/ui/date-picker/src/index.ts"
+      ],
+      "@hyperultima/ui/dialog": [
+        "./packages/ui/dialog/src/index.ts"
+      ],
+      "@hyperultima/ui/dropdown-menu": [
+        "./packages/ui/dropdown-menu/src/index.ts"
+      ],
+      "@hyperultima/ui/empty": [
+        "./packages/ui/empty/src/index.ts"
+      ],
+      "@hyperultima/ui/field": [
+        "./packages/ui/field/src/index.ts"
+      ],
+      "@hyperultima/ui/hover-card": [
+        "./packages/ui/hover-card/src/index.ts"
+      ],
+      "@hyperultima/ui/input": [
+        "./packages/ui/input/src/index.ts"
+      ],
+      "@hyperultima/ui/input-group": [
+        "./packages/ui/input-group/src/index.ts"
+      ],
+      "@hyperultima/ui/label": [
+        "./packages/ui/label/src/index.ts"
+      ],
+      "@hyperultima/ui/pagination": [
+        "./packages/ui/pagination/src/index.ts"
+      ],
+      "@hyperultima/ui/popover": [
+        "./packages/ui/popover/src/index.ts"
+      ],
+      "@hyperultima/ui/progress": [
+        "./packages/ui/progress/src/index.ts"
+      ],
+      "@hyperultima/ui/radio-group": [
+        "./packages/ui/radio-group/src/index.ts"
+      ],
+      "@hyperultima/ui/select": [
+        "./packages/ui/select/src/index.ts"
+      ],
+      "@hyperultima/ui/separator": [
+        "./packages/ui/separator/src/index.ts"
+      ],
+      "@hyperultima/ui/sheet": [
+        "./packages/ui/sheet/src/index.ts"
+      ],
+      "@hyperultima/ui/sidebar": [
+        "./packages/ui/sidebar/src/index.ts"
+      ],
+      "@hyperultima/ui/skeleton": [
+        "./packages/ui/skeleton/src/index.ts"
+      ],
+      "@hyperultima/ui/slider": [
+        "./packages/ui/slider/src/index.ts"
+      ],
+      "@hyperultima/ui/sonner": [
+        "./packages/ui/sonner/src/index.ts"
+      ],
+      "@hyperultima/ui/spinner": [
+        "./packages/ui/spinner/src/index.ts"
+      ],
+      "@hyperultima/ui/switch": [
+        "./packages/ui/switch/src/index.ts"
+      ],
+      "@hyperultima/ui/table": [
+        "./packages/ui/table/src/index.ts"
+      ],
+      "@hyperultima/ui/tabs": [
+        "./packages/ui/tabs/src/index.ts"
+      ],
+      "@hyperultima/ui/textarea": [
+        "./packages/ui/textarea/src/index.ts"
+      ],
+      "@hyperultima/ui/toggle": [
+        "./packages/ui/toggle/src/index.ts"
+      ],
+      "@hyperultima/ui/toggle-group": [
+        "./packages/ui/toggle-group/src/index.ts"
+      ],
+      "@hyperultima/ui/tooltip": [
+        "./packages/ui/tooltip/src/index.ts"
+      ],
+      "@hyperultima/ui/utils": [
+        "./packages/ui/utils/src/index.ts"
+      ]
+    },
+    "resolveJsonModule": true
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  }
+}

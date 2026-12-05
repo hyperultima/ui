@@ -1,0 +1,9 @@
+# Single Angular workspace: the library (packages/ui) and the showcase
+# (apps/showcase) share the root node_modules. packages/ui/package.json is
+# only the manifest ng-packagr publishes, so it is not a workspace package.
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+  nx: true

@@ -1,0 +1,69 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/ubuntu
+{
+  "name": "Hyperultima UI",
+  "image": "mcr.microsoft.com/devcontainers/base:noble",
+
+  "runArgs": ["--name=hyperultima-ui"],
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+  "workspaceFolder": "${localWorkspaceFolder}",
+
+  // Claude Code: sessions + memory shared with the host (same workspace path,
+  // so the same project folder); login/settings kept in a volume per container
+  "mounts": [
+    "source=claude-code-config,target=/home/vscode/.claude,type=volume",
+    "source=${localEnv:HOME}/.claude/projects,target=/home/vscode/.claude/projects,type=bind",
+    // /rewind checkpoints and user skills, also shared with the host
+    "source=${localEnv:HOME}/.claude/file-history,target=/home/vscode/.claude/file-history,type=bind",
+    "source=${localEnv:HOME}/.claude/skills,target=/home/vscode/.claude/skills,type=bind",
+
+    // Dependencies and build cache live in Docker volumes, not the shared Mac
+    // folder: far fewer files cross the file share (fewer stale-share crashes),
+    // installs are faster, and the Mac keeps its own macOS node_modules, so no
+    // reinstall is needed when switching. The pnpm store sits inside the
+    // node_modules volume (see postCreateCommand.sh) so pnpm can hard-link.
+    "source=hyperultima-ui-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
+    "source=hyperultima-ui-angular-cache,target=${containerWorkspaceFolder}/.angular/cache,type=volume"
+  ],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "streetsidesoftware.code-spell-checker",
+        "esbenp.prettier-vscode",
+        "PKief.material-icon-theme",
+        "eamodio.gitlens",
+        "DavidAnson.vscode-markdownlint",
+        "angular.ng-template",
+        "dbaeumer.vscode-eslint",
+        "usernamehw.errorlens",
+        "christian-kohler.path-intellisense",
+        "bradlc.vscode-tailwindcss",
+        "mhutchie.git-graph",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+
+  // Features to add to the dev container. More info: https://containers.dev/features.
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": 24
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  "forwardPorts": [
+    4400 // showcase (pnpm dev)
+  ],
+
+  "appPort": ["4400:4400"],
+
+  "initializeCommand": ".devcontainer/scripts/initializeCommand.sh",
+  // New Docker volumes are created owned by root; the Claude Code extension and
+  // pnpm (user vscode) must own their mount points. Runs before extensions start.
+  "onCreateCommand": "sudo chown vscode:vscode /home/vscode/.claude node_modules .angular/cache",
+  "postCreateCommand": ".devcontainer/scripts/postCreateCommand.sh",
+  "postStartCommand": ".devcontainer/scripts/postStartCommand.sh"
+}

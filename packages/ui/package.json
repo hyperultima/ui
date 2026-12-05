@@ -1,0 +1,43 @@
+{
+  "name": "@hyperultima/ui",
+  "version": "0.1.0",
+  "description": "Hyperultima's shared Angular UI kit: Spartan UI helm components and the base theme.",
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "spartan",
+    "ui",
+    "components",
+    "tailwindcss"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/cdk": ">=22.0.0 <23.0.0",
+    "@angular/common": "^22.2.0",
+    "@angular/core": "^22.2.0",
+    "@angular/forms": "^22.2.0",
+    "@angular/router": "^22.2.0",
+    "@ng-icons/core": "^32.2.0",
+    "@ng-icons/lucide": "^32.2.0",
+    "@spartan-ng/brain": "~1.9.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "rxjs": "~7.8.0",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.1.0",
+    "tw-animate-css": "^1.4.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "exports": {
+    "./styles/theme.css": {
+      "style": "./styles/theme.css",
+      "default": "./styles/theme.css"
+    }
+  }
+}

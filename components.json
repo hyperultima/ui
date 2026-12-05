@@ -1,0 +1,5 @@
+{
+  "componentsPath": "packages/ui",
+  "importAlias": "@hyperultima/ui",
+  "style": "nova"
+}

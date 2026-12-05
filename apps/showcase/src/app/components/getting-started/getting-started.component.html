@@ -1,0 +1,58 @@
+<header class="mb-8 space-y-3">
+  <h1 class="text-3xl font-semibold tracking-tight">Getting started</h1>
+  <p class="text-muted-foreground max-w-2xl">
+    {{ pkg }} holds the Spartan UI helm components and a base theme. Install it instead of
+    generating the components into each app, and fixes and new components arrive with a version
+    bump.
+  </p>
+</header>
+
+<ol class="space-y-10">
+  @for (step of steps; track step.title; let i = $index) {
+    <li class="space-y-2">
+      <h2 class="flex items-center gap-3 text-lg font-semibold">
+        <span
+          class="bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-full text-sm"
+          >{{ i + 1 }}</span
+        >
+        {{ step.title }}
+      </h2>
+      <p class="text-muted-foreground">{{ step.text }}</p>
+      <app-code-block [code]="step.code" />
+    </li>
+  }
+</ol>
+
+<section class="mt-12 space-y-2">
+  <h2 class="text-lg font-semibold">Moving off Spartan CLI copies</h2>
+  <p class="text-muted-foreground">
+    The helm code in this package is what the Spartan CLI generates (1.9.0, <code>nova</code>
+    style); only the import path changes. Adjust the folder below to wherever your copies live.
+  </p>
+  <app-code-block [code]="migration" />
+</section>
+
+<section class="mt-12 space-y-3">
+  <h2 class="text-lg font-semibold">Spartan documentation</h2>
+  <div class="flex flex-wrap gap-2">
+    <a hlmBtn variant="outline" size="sm" [href]="spartan.theming" target="_blank" rel="noopener">
+      Theming <ng-icon name="lucideExternalLink" />
+    </a>
+    <a hlmBtn variant="outline" size="sm" [href]="spartan.darkMode" target="_blank" rel="noopener">
+      Dark mode <ng-icon name="lucideExternalLink" />
+    </a>
+    <a hlmBtn variant="outline" size="sm" [href]="spartan.cli" target="_blank" rel="noopener">
+      CLI <ng-icon name="lucideExternalLink" />
+    </a>
+    <a
+      hlmBtn
+      variant="outline"
+      size="sm"
+      [href]="spartan.installation"
+      target="_blank"
+      rel="noopener"
+    >
+      Installation <ng-icon name="lucideExternalLink" />
+    </a>
+  </div>
+</section>

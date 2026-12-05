@@ -1,0 +1,28 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+
+/*
+ * The showcase imports the theme from source so edits show up live. Apps
+ * import the published file instead: @import '@hyperultima/ui/styles/theme.css';
+ */
+@import '../../../packages/ui/styles/theme.css';
+
+/* Demo code blocks */
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+/* The demo component's host element: lay its examples out side by side */
+.demo-preview > * {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
