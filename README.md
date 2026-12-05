@@ -66,8 +66,11 @@ import { HlmButtonImports } from '@hyperultima/ui/button';
 
 Published publicly to npmjs.com as [`@hyperultima/ui`](https://www.npmjs.com/package/@hyperultima/ui) under the MIT license (`publishConfig` in `packages/ui/package.json`). The `@hyperultima` scope belongs to the `hyperultima` npm organization.
 
-1. Bump `version` in `packages/ui/package.json` (a published version can't be reused).
-2. `npm login` as a member of the `hyperultima` org (once per machine).
-3. `pnpm release`: check, test, build, then `npm publish` from `dist/ui`.
+Releases are published by GitHub Actions only, never from a machine:
+
+1. In a PR, bump `version` in `packages/ui/package.json` (a published version can't be reused).
+2. Merge the PR into `master`. [`release.yml`](.github/workflows/release.yml) runs CI, and if that version isn't on npm yet, builds and publishes it with provenance, then tags `v<version>` and creates a GitHub release. A merge without a version bump publishes nothing.
+
+npm auth: trusted publishing (npmjs.com → package settings → Trusted publisher → GitHub Actions, `hyperultima/ui`, workflow `release.yml`), or an `NPM_TOKEN` repository secret until that is set up.
 
 Apps install it with `pnpm add @hyperultima/ui`; no token or `.npmrc` needed. To try a build without publishing, `pnpm run package` and `pnpm add ./path/to/hyperultima-ui-<version>.tgz`.

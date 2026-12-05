@@ -13,12 +13,12 @@
   - `demos/<slug>.demo.ts`: each example keeps its template in a `const`, used as both `template` and the displayed `code` (no drift). `script` shows extra TypeScript (e.g. `toast()`).
   - `components/{overview,component-detail,getting-started,code-block}`, `common/services/theme`.
 - `scripts/check-entrypoints.mjs` (`pnpm check [--fix]`): every component folder has `ng-package.json`, a path alias and a registry entry.
-- `.github/`: `CODEOWNERS` (`@hyperultima` reviews everything) and `workflows/ci.yml` (job `ci`: check, format, lint, test, build library + showcase, pack dry run; the required check for `master`).
+- `.github/`: `CODEOWNERS` (`@hyperultima` reviews everything) and `workflows/ci.yml` (job `ci`: check, format, lint, test, build library + showcase, pack dry run; the required check for `master`) and `workflows/release.yml` (on push to `master`: CI, then publish to npm if the version is new, tag, GitHub release).
 - `.devcontainer/` (Node 24, node_modules + Angular cache in volumes, Claude Code mounts; forwards 4400) and `.vscode/` (showcase serve + Chrome, build/package/check/lint/test tasks).
 
 ## Commands (pnpm only, from the root)
 
-`pnpm dev` (showcase :4400) · `pnpm build` (package → `dist/ui`) · `pnpm run package` (tarball; `pnpm pack` is pnpm's own command) · `pnpm release` (publish to npm, owner only) · `pnpm check` · `pnpm lint` · `pnpm format` / `pnpm format:check` · `pnpm test` · `pnpm spartan:add` (Spartan CLI writes into `packages/ui`, then run `pnpm check --fix`).
+`pnpm dev` (showcase :4400) · `pnpm build` (package → `dist/ui`) · `pnpm run package` (tarball; `pnpm pack` is pnpm's own command) · `pnpm check` · `pnpm lint` · `pnpm format` / `pnpm format:check` · `pnpm test` · `pnpm spartan:add` (Spartan CLI writes into `packages/ui`, then run `pnpm check --fix`).
 
 ## Rules
 
@@ -27,4 +27,4 @@
 - Peer dependencies: anything the helm code imports (Angular, CDK, brain, ng-icons, cva, clsx, tailwind-merge, tailwindcss, tw-animate-css) is a peer, never a dependency (only `tslib` is).
 - Showcase conventions: `components/<name>/<name>.component.{ts,html}`, app-wide services in `common/services/<name>/`, use `hlm` components rather than hand-rolled UI, doc comment on every function / class, Prettier (single quotes, width 100).
 - Link to Spartan docs as `https://www.spartan.ng/components/<slug>` (all current slugs exist there); don't invent anchors.
-- Distribution: public on npmjs.com (`@hyperultima` org, MIT, `publishConfig` in `packages/ui/package.json`); `pnpm release` publishes from `dist/ui`. Never run it, `npm publish` or `npm login` without the owner's go-ahead.
+- Distribution: public on npmjs.com (`@hyperultima` org, MIT, `publishConfig` in `packages/ui/package.json`); published only by `.github/workflows/release.yml` when a PR with a version bump merges into `master`. Never run `npm publish` or `npm login`.

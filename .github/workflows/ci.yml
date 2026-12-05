@@ -1,4 +1,5 @@
-# Runs on every pull request and on pushes to the long-lived branches.
+# Runs on every pull request, on pushes to development, and from release.yml
+# before publishing (master pushes run it there, not here).
 # The job name `ci` is the status check to require in the master ruleset.
 name: CI
 
@@ -6,13 +7,14 @@ on:
   pull_request:
     branches: [master, development]
   push:
-    branches: [master, development]
+    branches: [development]
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
