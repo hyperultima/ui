@@ -1,0 +1,128 @@
+# Runs on every pull request, on pushes to development, and from release.yml
+# before publishing (master pushes run it there, not here).
+#
+# Branch flow: feature PRs squash-merge into development (the PR title becomes
+# the commit: `pr-title`); development is released by a merge-commit PR into
+# master, which keeps every commit, and release.yml versions from them
+# (`commits`). Only the repo owner may release (`release-pr`).
+# Required checks: master `ci` + `commits` + `release-pr`; development `ci` + `pr-title`.
+name: CI
+
+on:
+  pull_request:
+    branches: [master, development]
+    types: [opened, edited, synchronize, reopened] # edited: re-check a renamed title
+  push:
+    branches: [development]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # PRs into development are squash-merged: the title is the commit that lands.
+  pr-title:
+    name: pr-title
+    if: github.event_name == 'pull_request' && github.base_ref == 'development'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/version.mjs lint "$TITLE"
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+
+  # Every commit that lands on development (direct pushes) or is released to
+  # master (merge-commit PRs) must be a Conventional Commit: they set the version.
+  commits:
+    name: commits
+    if: >-
+      (github.event_name == 'pull_request' && github.base_ref == 'master') ||
+      github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Lint commit messages
+        env:
+          FROM: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          TO: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.event.after }}
+        run: |
+          if ! git cat-file -e "$FROM^{commit}" 2>/dev/null; then
+            echo "::notice::No earlier commit to compare with (new branch or force push); checking the last commit only."
+            FROM="$TO~1"
+          fi
+          node scripts/version.mjs lint-commits "$FROM" "$TO"
+
+  # GitHub can't restrict who opens a PR into a branch, so this required check
+  # blocks merging any PR into master that isn't the owner's development branch.
+  release-pr:
+    name: release-pr
+    if: github.event_name == 'pull_request' && github.base_ref == 'master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Owner's development -> master only
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          ok=true
+          if [ "$AUTHOR" != "$OWNER" ]; then
+            echo "::error::Only @$OWNER can open release PRs into master (this one is by @$AUTHOR). Open your PR into development instead."
+            ok=false
+          fi
+          if [ "$HEAD_REPO" != "$REPO" ] || [ "$HEAD_REF" != "development" ]; then
+            echo "::error::PRs into master must come from $REPO:development (this one is from $HEAD_REPO:$HEAD_REF)."
+            ok=false
+          fi
+          $ok
+
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      # Version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Entry points in step
+        run: pnpm check
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test --watch=false
+
+      - name: Build library
+        run: pnpm build
+
+      - name: Build showcase
+        run: pnpm build:showcase
+
+      # Packs dist/ui and installs the tarball into tests/consumer outside the
+      # repo: builds, checks the CSS and runs its spec, as a published install would
+      - name: Consumer install
+        run: pnpm test:consumer

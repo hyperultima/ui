@@ -1,0 +1,48 @@
+# Weekly update PRs into development (where work gathers before a release).
+# Titles are Conventional Commits with types that don't trigger a release
+# (build / ci), so the `pr-title` check passes and versions stay put.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+      include: scope
+    labels: [dependencies]
+    ignore:
+      # The helm code must match the brain version: upgrade Spartan by hand
+      # (bump brain + cli + the peer range together, regenerate with the CLI).
+      - dependency-name: '@spartan-ng/*'
+      # Majors of Angular and TypeScript need a migration (ng update)
+      - dependency-name: '@angular/*'
+        update-types: [version-update:semver-major]
+      - dependency-name: '@angular-eslint/*'
+        update-types: [version-update:semver-major]
+      - dependency-name: angular-eslint
+        update-types: [version-update:semver-major]
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+    groups:
+      angular:
+        patterns: ['@angular/*', '@angular-eslint/*', 'angular-eslint', 'ng-packagr']
+      tailwind:
+        patterns: ['tailwindcss', '@tailwindcss/*', 'tw-animate-css', 'tailwind-merge']
+      tooling:
+        patterns: ['eslint', '@eslint/*', 'typescript-eslint', 'prettier', 'vitest', 'jsdom']
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
+    labels: [dependencies]
+    groups:
+      actions:
+        patterns: ['*']

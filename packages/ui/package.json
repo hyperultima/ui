@@ -1,6 +1,6 @@
 {
   "name": "@hyperultima/ui",
-  "version": "0.1.0",
+  "version": "0.0.0-development",
   "description": "Hyperultima's shared Angular UI kit: Spartan UI helm components and the base theme.",
   "license": "MIT",
   "repository": {
@@ -8,7 +8,7 @@
     "url": "git+https://github.com/hyperultima/ui.git",
     "directory": "packages/ui"
   },
-  "homepage": "https://github.com/hyperultima/ui#readme",
+  "homepage": "https://hyperultima.github.io/ui/",
   "bugs": {
     "url": "https://github.com/hyperultima/ui/issues"
   },

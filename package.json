@@ -3,6 +3,9 @@
   "private": true,
   "license": "MIT",
   "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "ng": "ng",
@@ -11,12 +14,14 @@
     "build:showcase": "ng build showcase",
     "watch": "ng build ui --watch --configuration development",
     "package": "ng build ui && cd dist/ui && pnpm pack --pack-destination ..",
-    "release": "pnpm check && ng test showcase --watch=false && ng build ui && cd dist/ui && npm publish",
     "check": "node scripts/check-entrypoints.mjs",
     "spartan:add": "ng g @spartan-ng/cli:ui",
     "lint": "ng lint showcase",
     "test": "ng test showcase",
-    "format": "prettier --write \"apps/**/*.{ts,html,css}\" \"scripts/**/*.mjs\""
+    "test:consumer": "node scripts/consumer-test.mjs",
+    "format": "prettier --write \"apps/**/*.{ts,html,css}\" \"tests/**/*.{ts,html,css,json}\" \"scripts/**/*.mjs\"",
+    "version:next": "node scripts/version.mjs next",
+    "format:check": "prettier --check \"apps/**/*.{ts,html,css}\" \"tests/**/*.{ts,html,css,json}\" \"scripts/**/*.mjs\""
   },
   "dependencies": {
     "@angular/cdk": "22.0.0",
