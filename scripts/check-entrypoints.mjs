@@ -62,18 +62,28 @@ if (pathsChanged) {
 }
 
 // Showcase registry
-const registry = readFileSync(join(root, 'apps/showcase/src/app/common/registry/registry.ts'), 'utf8');
+const registry = readFileSync(
+  join(root, 'apps/showcase/src/app/common/registry/registry.ts'),
+  'utf8',
+);
 const listed = new Set([...registry.matchAll(/slug: '([^']+)'/g)].map((m) => m[1]));
 for (const name of entries) {
-  if (!listed.has(name)) problems.push(`registry.ts has no entry for "${name}" (add it to COMPONENTS)`);
+  if (!listed.has(name))
+    problems.push(`registry.ts has no entry for "${name}" (add it to COMPONENTS)`);
 }
 for (const slug of listed) {
-  if (!entries.includes(slug)) problems.push(`registry.ts lists "${slug}" but packages/ui/${slug} doesn't exist`);
+  if (!entries.includes(slug))
+    problems.push(`registry.ts lists "${slug}" but packages/ui/${slug} doesn't exist`);
 }
 
 if (problems.length) {
   console.error(problems.map((p) => `✘ ${p}`).join('\n'));
-  if (!fix) console.error('\nRun `pnpm check --fix` to write the missing ng-package.json files and aliases.');
+  if (!fix)
+    console.error(
+      '\nRun `pnpm check --fix` to write the missing ng-package.json files and aliases.',
+    );
   process.exit(1);
 }
-console.log(`✔ ${entries.length} entry points: ng-package.json, path aliases and showcase registry in step`);
+console.log(
+  `✔ ${entries.length} entry points: ng-package.json, path aliases and showcase registry in step`,
+);

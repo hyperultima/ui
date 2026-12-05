@@ -16,7 +16,8 @@
     "spartan:add": "ng g @spartan-ng/cli:ui",
     "lint": "ng lint showcase",
     "test": "ng test showcase",
-    "format": "prettier --write \"apps/**/*.{ts,html,css}\" \"scripts/**/*.mjs\""
+    "format": "prettier --write \"apps/**/*.{ts,html,css}\" \"scripts/**/*.mjs\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,html,css}\" \"scripts/**/*.mjs\""
   },
   "dependencies": {
     "@angular/cdk": "22.0.0",

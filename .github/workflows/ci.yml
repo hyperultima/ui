@@ -1,0 +1,56 @@
+# Runs on every pull request and on pushes to the long-lived branches.
+# The job name `ci` is the status check to require in the master ruleset.
+name: CI
+
+on:
+  pull_request:
+    branches: [master, development]
+  push:
+    branches: [master, development]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      # Version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Entry points in step
+        run: pnpm check
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test --watch=false
+
+      - name: Build library
+        run: pnpm build
+
+      - name: Build showcase
+        run: pnpm build:showcase
+
+      - name: Pack (dry run)
+        working-directory: dist/ui
+        run: npm pack --dry-run
