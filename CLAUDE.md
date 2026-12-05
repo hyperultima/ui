@@ -31,3 +31,7 @@
 - Link to Spartan docs as `https://www.spartan.ng/components/<slug>` (all current slugs exist there); don't invent anchors.
 - Branches: work gathers on `development` (feature PRs squash-merged, so their title is the commit; direct commits allowed) and is released by a `development` → `master` PR, opened by the repo owner only (`release-pr` check), merged with a **merge commit**, never squash. Every commit message is a Conventional Commit.
 - Distribution: public on npmjs.com (`@hyperultima` org, MIT, `publishConfig` in `packages/ui/package.json`); published only by `.github/workflows/release.yml` when a PR merges into `master`, versioned from the Conventional Commits since the last `v*` tag (feat → minor, fix/perf/revert → patch, `!`/BREAKING CHANGE → major, minor below 1.0). Never run `npm publish` or `npm login`.
+
+## Commits
+
+- Never add a `Co-Authored-By: Claude` trailer or any other AI attribution to commit messages or pull request descriptions.
