@@ -14,7 +14,7 @@
   - `components/{overview,component-detail,getting-started,code-block}`, `common/services/theme`.
 - `tests/consumer` + `scripts/consumer-test.mjs` (`pnpm test:consumer`, after `pnpm build`): packs `dist/ui`, installs the tarball into the fixture app in a temp folder outside the repo with only the declared peers (strict, `hoist: false`), imports every entry point, builds, checks the CSS and runs its spec. Catches undeclared peers, broken exports and theme/`@source` problems the showcase (compiled from source) can't.
 - `scripts/check-entrypoints.mjs` (`pnpm check [--fix]`): every component folder has `ng-package.json`, a path alias and a registry entry.
-- `.github/`: `CODEOWNERS` (`@hyperultima` reviews everything), `pull_request_template.md` and `workflows/ci.yml` (job `pr-title`: PR title is a Conventional Commit; job `ci`: check, format, lint, test, build library + showcase, consumer install test; the required checks for `master`) and `workflows/release.yml` (on push to `master`: CI, next version from commits, publish, tag, GitHub release).
+- `.github/`: `CODEOWNERS` (`@hyperultima` reviews everything), `pull_request_template.md`, `ISSUE_TEMPLATE/` (bug, feature forms; blank issues off, Spartan links) and `workflows/ci.yml` (job `pr-title`: PR title is a Conventional Commit; job `ci`: check, format, lint, test, build library + showcase, consumer install test; the required checks for `master`) and `workflows/release.yml` (on push to `master`: CI, next version from commits, publish, tag, GitHub release).
 - `.devcontainer/` (Node 24, node_modules + Angular cache in volumes, Claude Code mounts; forwards 4400) and `.vscode/` (showcase serve + Chrome, build/package/check/lint/test tasks).
 
 ## Commands (pnpm only, from the root)

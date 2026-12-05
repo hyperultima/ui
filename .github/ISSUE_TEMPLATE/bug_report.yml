@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in @hyperultima/ui doesn't work or look right.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. If the problem is in Spartan itself (brain behaviour, not this package's styling or setup), check [spartan.ng](https://www.spartan.ng) and its issues first.
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: The entry point, as imported (`@hyperultima/ui/<name>`), or "theme" / "install".
+      placeholder: '@hyperultima/ui/dialog'
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: Include errors from the console or build output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The smallest template / code that shows it. A link to a repo or StackBlitz helps most.
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: '@hyperultima/ui version'
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Versions of Angular, @spartan-ng/brain, Tailwind, and the browser.
+      placeholder: |
+        Angular 22.2.0, @spartan-ng/brain 1.9.0, tailwindcss 4.1.12, Chrome 142
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Theme mode
+      options:
+        - Light
+        - Dark
+        - Both
+        - Not related

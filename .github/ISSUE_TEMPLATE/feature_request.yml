@@ -1,0 +1,48 @@
+name: Feature or new component
+description: Suggest a new component, variant or theme change.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Components come from Spartan's helm code. A new component is easiest when it already exists on [spartan.ng/components](https://www.spartan.ng/components).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New component (exists in Spartan)
+        - New component (not in Spartan)
+        - Change to an existing component
+        - Theme / tokens
+        - Tooling, docs or showcase
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: Spartan docs link or entry point name, if any.
+      placeholder: https://www.spartan.ng/components/combobox
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you need, and why
+      description: The use case. What's hard or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: API, markup or behaviour you have in mind.
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Would it break existing apps?
+      options:
+        - 'No'
+        - 'Yes'
+        - Not sure
+    validations:
+      required: true
