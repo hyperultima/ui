@@ -49,6 +49,107 @@ import { HlmButtonImports } from '@hyperultima/ui/button';
 export class SaveComponent {}
 ```
 
-Entry points: accordion, autocomplete, avatar, badge, breadcrumb, button, calendar, card, checkbox, collapsible, context-menu, date-picker, dialog, dropdown-menu, empty, field, hover-card, input, input-group, label, pagination, popover, progress, radio-group, select, separator, sheet, sidebar, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, toggle, toggle-group, tooltip, utils.
+Entry points: account-menu, accordion, autocomplete, avatar, badge, breadcrumb, button, calendar, card, checkbox, collapsible, context-menu, date-picker, dialog, dropdown-menu, empty, field, hover-card, input, input-group, label, pagination, popover, progress, radio-group, select, separator, sheet, sidebar, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, theme-toggle, toggle, toggle-group, tooltip, utils.
 
-The APIs are Spartan's: see `https://www.spartan.ng/components/<name>`.
+The APIs are Spartan's: see `https://www.spartan.ng/components/<name>`. Two entry points are this kit's own, documented below: `account-menu` and `theme-toggle`.
+
+## Account menu
+
+`<hlm-account-menu>` is an avatar button (initials, or the user's picture) with a popup: the user, their organizations, a roles tooltip, an apps grid, links and sign out. It only displays what you give it and reports what the user does, so it works with any identity provider and any source of apps.
+
+```ts
+import { HlmAccountMenuImports, type AccountApp } from '@hyperultima/ui/account-menu';
+```
+
+```html
+<hlm-account-menu
+  [user]="{ name: 'Asha Mehta', email: 'asha@example.com' }"
+  [roleGroups]="[{ label: 'Roles', roles: ['editor'] }]"
+  [organizations]="orgs"
+  [currentOrganization]="orgId"
+  organizationSwitchable
+  [apps]="apps()"
+  [launch]="recordLaunch"
+  [accountLink]="{ label: 'Manage your account', href: accountUrl, newTab: true }"
+  [links]="[{ label: 'See all apps', href: '/apps' }]"
+  (opened)="loadApps()"
+  (organizationChange)="switchOrg($event)"
+  (signOut)="logout()"
+/>
+```
+
+| Input | Type | Default | |
+| --- | --- | --- | --- |
+| `user` | `AccountMenuUser` | required | `name`, `email?`, `avatarUrl?`, `initials?` (otherwise from the name or email) |
+| `roleGroups` | `AccountRoleGroup[]` | `[]` | Shown in the shield icon's tooltip; the icon is hidden when every group is empty |
+| `organizations` | `AccountOrganization[]` | `[]` | Badges under the email |
+| `currentOrganization` | `string \| null` | `null` | Highlighted when switchable |
+| `organizationSwitchable` | `boolean` | `false` | Badges become buttons emitting `organizationChange` (with more than one) |
+| `apps` | `AccountApp[] \| null \| undefined` | `undefined` | `undefined` hides the grid, `null` shows loading placeholders, `[]` the empty text |
+| `appsSort` | `'usage' \| 'none' \| (a, b) => number` | `'usage'` | `usage`: favourites, then most recently used |
+| `columns` / `appsHeight` | `number` / CSS length | `3` / `14rem` | The grid keeps its height and scrolls |
+| `launch` | `(app) => unknown` | `null` | Called on open (e.g. to record usage); same-tab apps wait for it up to 800 ms |
+| `accountLink` | `AccountMenuLink \| null` | `null` | Prominent button under the user |
+| `links` | `AccountMenuLink[]` | `[]` | Row under the grid. `href` for a link, `action` for anything else (router navigation) |
+| `labels` | `Partial<AccountMenuLabels>` | English | Every text, for translation |
+| `align` | `'start' \| 'center' \| 'end'` | `'end'` | Popup alignment |
+
+Outputs: `opened` (load or refresh `apps` here), `organizationChange` (organization id), `signOut`. Anything inside the element is projected above Sign out. Custom app icons: `<ng-template hlmAccountMenuAppIcon let-app>…</ng-template>`; without one, `iconUrl` is shown as an image, else a tile with the first letter on `color`. Icons named in `links` must be provided by your app (`provideIcons`). Add `provideSpartanHlm()` so toasts stay above the popup.
+
+### From OIDC claims
+
+```ts
+import { decodeJwt, fromOidcClaims } from '@hyperultima/ui/account-menu';
+
+const { user, roleGroups, organizations } = fromOidcClaims(decodeJwt(accessToken), {
+  clientId: 'my-app', // its roles (Keycloak resource_access) get their own group
+});
+```
+
+Reads the standard profile claims (`name`, `given_name`, `family_name`, `preferred_username`, `email`, `picture`), a plain `roles` list, and Keycloak's `realm_access`, `resource_access` and `organization` claims when present. Keycloak's built-in roles are hidden (`hideRoles` to change). `decodeJwt` doesn't verify the token: use it for display only.
+
+### Launcher API
+
+`createLauncherSource` reads the apps from an HTTP API and records launches:
+
+```ts
+import { createLauncherSource } from '@hyperultima/ui/account-menu';
+
+const launcher = createLauncherSource({
+  baseUrl: 'https://launcher.example.com/api',
+  accessToken: () => oauth.getAccessToken(), // sent as a bearer token, only to baseUrl
+});
+
+loadApps = () => launcher.list().then((apps) => this.apps.set(apps));
+recordLaunch = (app: AccountApp) => launcher.launch(app);
+```
+
+The contract (change it with `listPath`, `launchPath` and `map`):
+
+- `GET {baseUrl}/applications` → `200` with a JSON array of the user's apps. Each item: `id`, `name`, `url`, and optionally `description`, `icon_url` (an image URL; `image_url` also works), `color`, `favorite`, `last_opened_at` (ISO date), `open_in_new_tab`. camelCase names (`iconUrl`, `lastUsedAt`, `newTab`) are accepted too.
+- `POST {baseUrl}/applications/{id}/open` → any `2xx`. Records a launch; failures are ignored.
+- Called from the browser with `Authorization: Bearer <token>` and no cookies, so the API must allow your app's origin (CORS). Icons are loaded by `<img>`, without the token: serve them publicly.
+
+## Theme toggle
+
+`<hlm-theme-toggle>` is an icon button (monitor, sun or moon) with a System / Light / Dark menu, on top of `HlmThemeService` (`mode`, `isDark`, `set(mode)`). The service saves the choice in localStorage, puts the `dark` class on `<html>`, follows the OS in system mode and fades colours while switching.
+
+```ts
+import { HlmThemeToggleImports, provideHlmTheme } from '@hyperultima/ui/theme-toggle';
+
+// app.config.ts (optional; these are the defaults)
+provideHlmTheme({ storageKey: 'theme', darkClass: 'dark', modes: ['system', 'light', 'dark'], transitionMs: 300 });
+```
+
+To avoid a flash of the wrong theme, apply the saved mode before Angular starts:
+
+```html
+<!-- index.html, in <head> -->
+<script>
+  (function () {
+    var mode = localStorage.getItem('theme') || 'system';
+    var dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+```
