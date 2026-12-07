@@ -19,6 +19,9 @@
       "@hyperultima/ui/accordion": [
         "./packages/ui/accordion/src/index.ts"
       ],
+      "@hyperultima/ui/account-menu": [
+        "./packages/ui/account-menu/src/index.ts"
+      ],
       "@hyperultima/ui/autocomplete": [
         "./packages/ui/autocomplete/src/index.ts"
       ],
@@ -123,6 +126,9 @@
       ],
       "@hyperultima/ui/textarea": [
         "./packages/ui/textarea/src/index.ts"
+      ],
+      "@hyperultima/ui/theme-toggle": [
+        "./packages/ui/theme-toggle/src/index.ts"
       ],
       "@hyperultima/ui/toggle": [
         "./packages/ui/toggle/src/index.ts"

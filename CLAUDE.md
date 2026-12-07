@@ -8,6 +8,7 @@
 
 - `packages/ui`: the library, built by ng-packagr into `dist/ui`. One secondary entry point per component (`<name>/ng-package.json`, `<name>/src/index.ts`, `<name>/src/lib/*`); `src/index.ts` is an intentionally empty primary entry. `styles/theme.css` = Spartan preset import + base tokens (light / `.dark`) + `@source '..'` so consuming apps generate the components' Tailwind classes. `package.json` here is the published manifest (version, peerDependencies).
 - Helm code is generated Spartan code (1.9.0, `nova` style): it is not linted or formatted (`.prettierignore`, ESLint ignores). Sibling imports use `@hyperultima/ui/<name>`, never `@spartan-ng/helm`.
+- Two entry points are the kit's own, not Spartan's: `account-menu` (`HlmAccountMenu`: avatar popup with user, organizations, roles tooltip, apps grid, links, sign out; data in, events out; plus `fromOidcClaims` / `decodeJwt` and `createLauncherSource` for the documented launcher API contract) and `theme-toggle` (`HlmThemeService` + `HlmThemeToggle`, `provideHlmTheme`; fade class `.hlm-theme-transition` in `styles/theme.css`). They follow the helm style (inline templates, `hlm-` selectors, sibling imports) and stay generic: no product names, URLs or provider-specific requirements. Their registry entries have `docs: false`; their API is documented in `packages/ui/README.md`. The showcase's own `ThemeService` wraps `HlmThemeService`.
 - `apps/showcase`: Angular 22 standalone, zoneless (no zone.js), Tailwind v4. It compiles the library from source through the `@hyperultima/ui/*` paths in the root `tsconfig.json`, and imports the theme from source.
   - `common/registry/registry.ts`: `COMPONENTS` (slug = folder = Spartan docs slug, category, description, `imports`, `brain`, lazy `demos`). The single source for the dashboard, sidebar and detail pages.
   - `demos/<slug>.demo.ts`: each example keeps its template in a `const`, used as both `template` and the displayed `code` (no drift). `script` shows extra TypeScript (e.g. `toast()`).
@@ -25,9 +26,13 @@
 ## Rules
 
 - Adding a component: `pnpm spartan:add` → `pnpm check --fix` → registry entry + demo → `pnpm check && pnpm build && pnpm test && pnpm test:consumer`. Don't edit the version: it is `0.0.0-development` in the repo and set from Conventional Commits at release (`scripts/version.mjs`).
-- The brain peer range (`packages/ui/package.json`, `^1.9.0`) must cover every brain version the helm code is known to work with: 1.9 (Vanguard) and 1.11 (the other apps). The root `package.json` pins the newest one (`@spartan-ng/brain` and `@spartan-ng/cli` in step), so the showcase and tests run against it. Raise the range's floor only when the helm code needs a newer brain.
+- The brain peer range (`packages/ui/package.json`, `^1.9.0`) must cover every brain version the helm code is known to work with: 1.9 (Lanyard) and 1.11 (the other apps). The root `package.json` pins the newest one (`@spartan-ng/brain` and `@spartan-ng/cli` in step), so the showcase and tests run against it. Raise the range's floor only when the helm code needs a newer brain.
 - Peer dependencies: anything the helm code imports (Angular, CDK, brain, ng-icons, cva, clsx, tailwind-merge, tailwindcss, tw-animate-css) is a peer, never a dependency (only `tslib` is).
 - Showcase conventions: `components/<name>/<name>.component.{ts,html}`, app-wide services in `common/services/<name>/`, use `hlm` components rather than hand-rolled UI, doc comment on every function / class, Prettier (single quotes, width 100).
 - Link to Spartan docs as `https://www.spartan.ng/components/<slug>` (all current slugs exist there); don't invent anchors.
 - Branches: work gathers on `development` (feature PRs squash-merged, so their title is the commit; direct commits allowed) and is released by a `development` → `master` PR, opened by the repo owner only (`release-pr` check), merged with a **merge commit**, never squash. Every commit message is a Conventional Commit.
 - Distribution: public on npmjs.com (`@hyperultima` org, MIT, `publishConfig` in `packages/ui/package.json`); published only by `.github/workflows/release.yml` when a PR merges into `master`, versioned from the Conventional Commits since the last `v*` tag (feat → minor, fix/perf/revert → patch, `!`/BREAKING CHANGE → major, minor below 1.0). Never run `npm publish` or `npm login`.
+
+## Commits
+
+- Never add a `Co-Authored-By: Claude` trailer or any other AI attribution to commit messages or pull request descriptions.

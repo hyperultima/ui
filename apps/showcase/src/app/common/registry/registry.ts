@@ -257,6 +257,17 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: () => import('../../demos/popover.demo').then((m) => m.demos),
   },
   {
+    slug: 'account-menu',
+    name: 'Account Menu',
+    category: 'Overlays',
+    description:
+      'Avatar button with a popup: user, organizations, roles, an apps grid, links and sign out. Includes OIDC and launcher API helpers.',
+    imports: ['HlmAccountMenuImports'],
+    brain: 'popover',
+    docs: false,
+    demos: () => import('../../demos/account-menu.demo').then((m) => m.demos),
+  },
+  {
     slug: 'hover-card',
     name: 'Hover Card',
     category: 'Overlays',
@@ -459,6 +470,16 @@ export const COMPONENTS: ComponentEntry[] = [
       'hlm() merges Tailwind classes; provideSpartanHlm() sets the overlay defaults. Add it once in app.config.ts.',
     imports: ['hlm', 'provideSpartanHlm'],
     docs: false,
+  },
+  {
+    slug: 'theme-toggle',
+    name: 'Theme Toggle',
+    category: 'Utilities',
+    description:
+      'System / light / dark menu button and HlmThemeService (saved choice, follows the OS). Configure with provideHlmTheme().',
+    imports: ['HlmThemeToggleImports'],
+    docs: false,
+    demos: () => import('../../demos/theme-toggle.demo').then((m) => m.demos),
   },
 ];
 
