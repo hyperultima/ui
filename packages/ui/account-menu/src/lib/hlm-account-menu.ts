@@ -5,18 +5,29 @@ import {
   Component,
   computed,
   contentChild,
+  inject,
   input,
   numberAttribute,
   output,
   signal,
 } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideBuilding2, lucideLogOut, lucideShieldCheck, lucideStar } from '@ng-icons/lucide';
+import {
+  lucideBuilding2,
+  lucideLogOut,
+  lucideMonitor,
+  lucideMoon,
+  lucideShieldCheck,
+  lucideStar,
+  lucideSun,
+} from '@ng-icons/lucide';
 import { HlmAvatarImports } from '@hyperultima/ui/avatar';
 import { HlmBadgeImports } from '@hyperultima/ui/badge';
 import { HlmButtonImports } from '@hyperultima/ui/button';
 import { HlmPopoverImports } from '@hyperultima/ui/popover';
 import { HlmSkeletonImports } from '@hyperultima/ui/skeleton';
+import { HlmThemeService, type HlmThemeMode } from '@hyperultima/ui/theme-toggle';
+import { HlmToggleGroupImports } from '@hyperultima/ui/toggle-group';
 import { HlmTooltipImports } from '@hyperultima/ui/tooltip';
 import {
   type AccountApp,
@@ -53,9 +64,12 @@ const LAUNCH_WAIT_MS = 800;
     HlmButtonImports,
     HlmPopoverImports,
     HlmSkeletonImports,
+    HlmToggleGroupImports,
     HlmTooltipImports,
   ],
-  providers: [provideIcons({ lucideBuilding2, lucideLogOut, lucideShieldCheck, lucideStar })],
+  providers: [
+    provideIcons({ lucideBuilding2, lucideLogOut, lucideMonitor, lucideMoon, lucideShieldCheck, lucideStar, lucideSun }),
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'data-slot': 'account-menu', class: 'inline-flex' },
   template: `
@@ -197,6 +211,27 @@ const LAUNCH_WAIT_MS = 800;
           </div>
         }
 
+        @if (theme()) {
+          <div class="flex items-center justify-between gap-2 border-t px-4 py-2" data-slot="account-menu-theme">
+            <span class="text-muted-foreground text-xs font-medium">{{ text().theme }}</span>
+            <hlm-toggle-group
+              type="single"
+              variant="outline"
+              size="sm"
+              [nullable]="false"
+              [value]="themeService.mode()"
+              (valueChange)="themeService.set($any($event))"
+              [attr.aria-label]="text().theme"
+            >
+              @for (mode of themeService.modes; track mode) {
+                <button hlmToggleGroupItem [value]="mode" [attr.aria-label]="text()[mode]" [hlmTooltip]="text()[mode]">
+                  <ng-icon [name]="themeIcons[mode]" />
+                </button>
+              }
+            </hlm-toggle-group>
+          </div>
+        }
+
         <ng-content />
 
         <div class="flex justify-end border-t px-2 py-1.5">
@@ -294,6 +329,11 @@ export class HlmAccountMenu {
   readonly labels = input<Partial<AccountMenuLabels>>({});
   /** Popup alignment to the button. */
   readonly align = input<'start' | 'center' | 'end'>('end');
+  /**
+   * Shows a light / dark / system switch (the kit's `HlmThemeService`) above
+   * sign out, so the top bar needs no separate theme toggle.
+   */
+  readonly theme = input(false, { transform: booleanAttribute });
 
   /** The popup opened: a good moment to load or refresh `apps`. */
   readonly opened = output<void>();
@@ -304,6 +344,14 @@ export class HlmAccountMenu {
 
   protected readonly appIcon = contentChild(HlmAccountMenuAppIcon);
   protected readonly text = computed(() => ({ ...DEFAULT_ACCOUNT_MENU_LABELS, ...this.labels() }));
+  /** Mode and modes for the theme switch. */
+  protected readonly themeService = inject(HlmThemeService);
+  /** Icon of each theme mode. */
+  protected readonly themeIcons: Record<HlmThemeMode, string> = {
+    system: 'lucideMonitor',
+    light: 'lucideSun',
+    dark: 'lucideMoon',
+  };
   protected readonly initials = computed(
     () => this.user().initials || initialsOf(this.user().name, this.user().email),
   );

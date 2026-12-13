@@ -31,6 +31,7 @@ const defaultTemplate = `
   [organizations]="[{ id: 'acme', name: 'Acme' }, { id: 'globex', name: 'Globex' }]"
   [currentOrganization]="org()"
   organizationSwitchable
+  theme
   [roleGroups]="[
     { label: 'Roles', roles: ['editor', 'viewer', 'billing'] },
     { label: 'This app', roles: ['admin'] }
