@@ -425,6 +425,16 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: () => import('../../demos/table.demo').then((m) => m.demos),
   },
   {
+    slug: 'data-table',
+    name: 'Data Table',
+    category: 'Data & feedback',
+    description:
+      'A table from column definitions: custom cells, skeleton rows while loading, an empty state, sortable headers, paging and clickable rows.',
+    imports: ['HlmDataTableImports'],
+    docs: false,
+    demos: () => import('../../demos/data-table.demo').then((m) => m.demos),
+  },
+  {
     slug: 'badge',
     name: 'Badge',
     category: 'Data & feedback',

@@ -155,3 +155,45 @@ To avoid a flash of the wrong theme, apply the saved mode before Angular starts:
   })();
 </script>
 ```
+
+## Data table
+
+`<hlm-data-table>` renders rows from column definitions on top of the helm table: skeleton rows while `data` is `null`, an empty state when it is `[]`, sortable headers, optional paging and clickable or linked rows. It scrolls sideways on narrow screens.
+
+```ts
+import { type DataTableColumn, HlmDataTableImports } from '@hyperultima/ui/data-table';
+
+columns: DataTableColumn<Invoice>[] = [
+  { key: 'id', header: 'Invoice', sortable: true, class: 'font-medium' },
+  { key: 'customer', header: 'Customer', hideBelow: 'md' },
+  { key: 'status', header: 'Status' },
+  { key: 'amount', header: 'Amount', sortable: true, align: 'end', value: (r) => r.amount },
+];
+```
+
+```html
+<hlm-data-table [data]="invoices()" [columns]="columns" [pageSize]="25" [rowLink]="link">
+  <ng-template hlmDataTableCell="status" let-row>
+    <span hlmBadge>{{ row.status }}</span>
+  </ng-template>
+  <ng-template hlmDataTableEmpty>…an hlmEmpty with an action…</ng-template>
+</hlm-data-table>
+```
+
+| Input | Type | Default | |
+|---|---|---|---|
+| `data` | `T[] \| null \| undefined` | `undefined` | Rows; `null` / `undefined` shows `skeletonRows` skeleton rows. With `totalRows`, the current page only |
+| `columns` | `DataTableColumn<T>[]` | required | `key`, `header`, `value?(row)`, `align?: 'start' \| 'end'`, `sortable?`, `hideBelow?: 'sm' \| 'md' \| 'lg' \| 'xl'`, `class?` |
+| `rowId` | `(row) => unknown` | `row.id` | Row identity for change tracking |
+| `rowLink` | `(row) => string \| any[]` | `null` | Makes rows router links |
+| `clickableRows` | `boolean` | `false` | Hover style and keyboard focus for rows handled with `(rowClick)` |
+| `skeletonRows` | `number` | `5` | |
+| `emptyTitle` / `emptyDescription` | `string` | `'No results'` / `''` | Default empty state; an `ng-template hlmDataTableEmpty` replaces it |
+| `sort` | `DataTableSort \| null` | `null` | Two-way (`[(sort)]`): `{ key, direction: 'asc' \| 'desc' }`; headers cycle asc → desc → none |
+| `manualSort` | `boolean` | `false` | Only report sort changes (the server sorts) |
+| `pageSize` | `number \| null` | `null` | Rows per page; shows the count and a previous / next button group |
+| `page` | `number` | `1` | Two-way (`[(page)]`), from 1 |
+| `totalRows` | `number \| null` | `null` | Server side paging: rows on all pages (`data` is one page) |
+| `countLabel` | `(n) => string` | `'n results'` | Text of the count under the table |
+
+Output: `rowClick` (the row; also Enter on a focused row). Cell templates get the row as `$implicit` and the column's value as `value`.
