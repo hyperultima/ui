@@ -91,11 +91,12 @@ import { HlmAccountMenuImports, type AccountApp } from '@hyperultima/ui/account-
 | `launch` | `(app) => unknown` | `null` | Called on open (e.g. to record usage); same-tab apps wait for it up to 800 ms |
 | `accountLink` | `AccountMenuLink \| null` | `null` | Prominent button under the user |
 | `links` | `AccountMenuLink[]` | `[]` | Row under the grid. `href` for a link, `action` for anything else (router navigation) |
+| `helpLink` | `AccountMenuLink \| null` | `null` | Help / support link on the left of the Sign out row (e.g. a help desk's new-request page, `newTab: true`) |
 | `labels` | `Partial<AccountMenuLabels>` | English | Every text, for translation |
 | `align` | `'start' \| 'center' \| 'end'` | `'end'` | Popup alignment |
 | `theme` | `boolean` | `false` | Light / dark / system switch above sign out (the kit's `HlmThemeService`), so the top bar needs no separate theme toggle |
 
-Outputs: `opened` (load or refresh `apps` here), `organizationChange` (organization id), `signOut`. Anything inside the element is projected above Sign out. Custom app icons: `<ng-template hlmAccountMenuAppIcon let-app>…</ng-template>`; without one, `iconUrl` is shown as an image, else a tile with the first letter on `color`. Icons named in `links` must be provided by your app (`provideIcons`). Add `provideSpartanHlm()` so toasts stay above the popup.
+Outputs: `opened` (load or refresh `apps` here), `organizationChange` (organization id), `signOut`. Anything inside the element is projected above Sign out; give each projected row `flex h-10 items-center border-t px-4` so it matches the links, theme and Sign out rows (all 40 px). Custom app icons: `<ng-template hlmAccountMenuAppIcon let-app>…</ng-template>`; without one, `iconUrl` is shown as an image, else a tile with the first letter on `color`. Icons named in `links` and `helpLink` must be provided by your app (`provideIcons`). Add `provideSpartanHlm()` so toasts stay above the popup.
 
 ### From OIDC claims
 
@@ -154,3 +155,45 @@ To avoid a flash of the wrong theme, apply the saved mode before Angular starts:
   })();
 </script>
 ```
+
+## Data table
+
+`<hlm-data-table>` renders rows from column definitions on top of the helm table: skeleton rows while `data` is `null`, an empty state when it is `[]`, sortable headers, optional paging and clickable or linked rows. It scrolls sideways on narrow screens.
+
+```ts
+import { type DataTableColumn, HlmDataTableImports } from '@hyperultima/ui/data-table';
+
+columns: DataTableColumn<Invoice>[] = [
+  { key: 'id', header: 'Invoice', sortable: true, class: 'font-medium' },
+  { key: 'customer', header: 'Customer', hideBelow: 'md' },
+  { key: 'status', header: 'Status' },
+  { key: 'amount', header: 'Amount', sortable: true, align: 'end', value: (r) => r.amount },
+];
+```
+
+```html
+<hlm-data-table [data]="invoices()" [columns]="columns" [pageSize]="25" [rowLink]="link">
+  <ng-template hlmDataTableCell="status" let-row>
+    <span hlmBadge>{{ row.status }}</span>
+  </ng-template>
+  <ng-template hlmDataTableEmpty>…an hlmEmpty with an action…</ng-template>
+</hlm-data-table>
+```
+
+| Input | Type | Default | |
+|---|---|---|---|
+| `data` | `T[] \| null \| undefined` | `undefined` | Rows; `null` / `undefined` shows `skeletonRows` skeleton rows. With `totalRows`, the current page only |
+| `columns` | `DataTableColumn<T>[]` | required | `key`, `header`, `value?(row)`, `align?: 'start' \| 'end'`, `sortable?`, `hideBelow?: 'sm' \| 'md' \| 'lg' \| 'xl'`, `class?` |
+| `rowId` | `(row) => unknown` | `row.id` | Row identity for change tracking |
+| `rowLink` | `(row) => string \| any[]` | `null` | Makes rows router links |
+| `clickableRows` | `boolean` | `false` | Hover style and keyboard focus for rows handled with `(rowClick)` |
+| `skeletonRows` | `number` | `5` | |
+| `emptyTitle` / `emptyDescription` | `string` | `'No results'` / `''` | Default empty state; an `ng-template hlmDataTableEmpty` replaces it |
+| `sort` | `DataTableSort \| null` | `null` | Two-way (`[(sort)]`): `{ key, direction: 'asc' \| 'desc' }`; headers cycle asc → desc → none |
+| `manualSort` | `boolean` | `false` | Only report sort changes (the server sorts) |
+| `pageSize` | `number \| null` | `null` | Rows per page; shows the count and a previous / next button group |
+| `page` | `number` | `1` | Two-way (`[(page)]`), from 1 |
+| `totalRows` | `number \| null` | `null` | Server side paging: rows on all pages (`data` is one page) |
+| `countLabel` | `(n) => string` | `'n results'` | Text of the count under the table |
+
+Output: `rowClick` (the row; also Enter on a focused row). Cell templates get the row as `$implicit` and the column's value as `value`.
