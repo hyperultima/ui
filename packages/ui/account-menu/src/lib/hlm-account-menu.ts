@@ -204,7 +204,7 @@ const LAUNCH_WAIT_MS = 800;
         }
 
         @if (links().length) {
-          <div class="flex flex-wrap items-center justify-between gap-2 border-t px-2 py-1">
+          <div class="flex min-h-10 flex-wrap items-center justify-between gap-2 border-t px-2 py-1.5" data-slot="account-menu-links">
             @for (link of links(); track link.label) {
               <ng-container *ngTemplateOutlet="linkTpl; context: { $implicit: link, close: ctx.close }" />
             }
@@ -212,7 +212,7 @@ const LAUNCH_WAIT_MS = 800;
         }
 
         @if (theme()) {
-          <div class="flex items-center justify-between gap-2 border-t px-4 py-2" data-slot="account-menu-theme">
+          <div class="flex h-10 items-center justify-between gap-2 border-t px-4" data-slot="account-menu-theme">
             <span class="text-muted-foreground text-xs font-medium">{{ text().theme }}</span>
             <hlm-toggle-group
               type="single"
@@ -234,7 +234,7 @@ const LAUNCH_WAIT_MS = 800;
 
         <ng-content />
 
-        <div class="flex justify-end border-t px-2 py-1.5">
+        <div class="flex h-10 items-center justify-end border-t px-2" data-slot="account-menu-sign-out">
           <button hlmBtn variant="destructive" size="sm" type="button" (click)="signOut.emit(); ctx.close()">
             <ng-icon name="lucideLogOut" /> {{ text().signOut }}
           </button>
