@@ -19,6 +19,9 @@
       "@hyperultima/ui/accordion": [
         "./packages/ui/accordion/src/index.ts"
       ],
+      "@hyperultima/ui/action-button": [
+        "./packages/ui/action-button/src/index.ts"
+      ],
       "@hyperultima/ui/account-menu": [
         "./packages/ui/account-menu/src/index.ts"
       ],
