@@ -511,6 +511,16 @@ export const COMPONENTS: ComponentEntry[] = [
     docs: false,
   },
   {
+    slug: 'action-button',
+    name: 'Action Button',
+    category: 'Utilities',
+    description:
+      'Button for an action with a result: disabled with a circular progress icon while a request runs, then a drawn tick, then back to normal. confirm() shows the tick for actions without a request (copy). Icon on the left, also as an icon button.',
+    imports: ['HlmActionButtonImports'],
+    docs: false,
+    demos: () => import('../../demos/action-button.demo').then((m) => m.demos),
+  },
+  {
     slug: 'theme-toggle',
     name: 'Theme Toggle',
     category: 'Utilities',

@@ -49,9 +49,9 @@ import { HlmButtonImports } from '@hyperultima/ui/button';
 export class SaveComponent {}
 ```
 
-Entry points: account-menu, accordion, autocomplete, avatar, badge, breadcrumb, button, calendar, card, checkbox, collapsible, context-menu, date-picker, dialog, dropdown-menu, empty, field, hover-card, input, input-group, label, pagination, popover, progress, radio-group, select, separator, sheet, sidebar, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, theme-toggle, toggle, toggle-group, tooltip, utils.
+Entry points: account-menu, accordion, action-button, autocomplete, avatar, badge, breadcrumb, button, calendar, card, checkbox, collapsible, context-menu, date-picker, dialog, dropdown-menu, empty, field, hover-card, input, input-group, label, pagination, popover, progress, radio-group, select, separator, sheet, sidebar, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, theme-toggle, toggle, toggle-group, tooltip, utils.
 
-The APIs are Spartan's: see `https://www.spartan.ng/components/<name>`. Two entry points are this kit's own, documented below: `account-menu` and `theme-toggle`.
+The APIs are Spartan's: see `https://www.spartan.ng/components/<name>`. Three entry points are this kit's own, documented below: `account-menu`, `action-button` and `theme-toggle`.
 
 ## Account menu
 
@@ -131,6 +131,21 @@ The contract (change it with `listPath`, `launchPath` and `map`):
 - `GET {baseUrl}/applications` → `200` with a JSON array of the user's apps. Each item: `id`, `name`, `url`, and optionally `description`, `icon_url` (an image URL; `image_url` also works), `color`, `favorite`, `last_opened_at` (ISO date), `open_in_new_tab`. camelCase names (`iconUrl`, `lastUsedAt`, `newTab`) are accepted too.
 - `POST {baseUrl}/applications/{id}/open` → any `2xx`. Records a launch; failures are ignored.
 - Called from the browser with `Authorization: Bearer <token>` and no cookies, so the API must allow your app's origin (CORS). Icons are loaded by `<img>`, without the token: serve them publicly.
+
+## Action button
+
+`<button hlmActionBtn>` is a button for an action with a result. While `loading` is true it is disabled and its icon is replaced by a circular progress icon; when `loading` turns false it draws a tick for 1.4 s (`successMs`) and returns to the normal button. It takes the `variant` and `size` of `hlmBtn`, also the icon sizes.
+
+```html
+<button hlmActionBtn [loading]="saving()" (click)="save()">
+  <ng-icon name="lucideSave" />
+  Save
+</button>
+```
+
+- Text buttons carry their icon on the left (an `<ng-icon>` as the first child), so the spinner and tick take its place without moving the text. Icon buttons (`size="icon"`) hold the icon alone.
+- Request failed: set `[failed]="true"` when `loading` ends to skip the tick and show the error your own way.
+- No request, only a result (copy to clipboard): `#b="hlmActionBtn"` and call `b.confirm()`.
 
 ## Theme toggle
 
