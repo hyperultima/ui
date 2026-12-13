@@ -93,6 +93,7 @@ import { HlmAccountMenuImports, type AccountApp } from '@hyperultima/ui/account-
 | `links` | `AccountMenuLink[]` | `[]` | Row under the grid. `href` for a link, `action` for anything else (router navigation) |
 | `labels` | `Partial<AccountMenuLabels>` | English | Every text, for translation |
 | `align` | `'start' \| 'center' \| 'end'` | `'end'` | Popup alignment |
+| `theme` | `boolean` | `false` | Light / dark / system switch above sign out (the kit's `HlmThemeService`), so the top bar needs no separate theme toggle |
 
 Outputs: `opened` (load or refresh `apps` here), `organizationChange` (organization id), `signOut`. Anything inside the element is projected above Sign out. Custom app icons: `<ng-template hlmAccountMenuAppIcon let-app>…</ng-template>`; without one, `iconUrl` is shown as an image, else a tile with the first letter on `color`. Icons named in `links` must be provided by your app (`provideIcons`). Add `provideSpartanHlm()` so toasts stay above the popup.
 

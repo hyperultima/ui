@@ -64,6 +64,11 @@ export interface AccountMenuLabels {
   noApps: string;
   favorite: string;
   signOut: string;
+  /** Theme switch (`theme` input). */
+  theme: string;
+  system: string;
+  light: string;
+  dark: string;
 }
 
 export const DEFAULT_ACCOUNT_MENU_LABELS: AccountMenuLabels = {
@@ -73,4 +78,8 @@ export const DEFAULT_ACCOUNT_MENU_LABELS: AccountMenuLabels = {
   noApps: 'No apps yet.',
   favorite: 'Favourite',
   signOut: 'Sign out',
+  theme: 'Theme',
+  system: 'System',
+  light: 'Light',
+  dark: 'Dark',
 };
