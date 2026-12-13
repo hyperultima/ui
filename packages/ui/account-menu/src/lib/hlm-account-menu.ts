@@ -234,7 +234,12 @@ const LAUNCH_WAIT_MS = 800;
 
         <ng-content />
 
-        <div class="flex h-10 items-center justify-end border-t px-2" data-slot="account-menu-sign-out">
+        <div class="flex h-10 items-center justify-end gap-2 border-t px-2" data-slot="account-menu-sign-out">
+          @if (helpLink(); as help) {
+            <span class="me-auto">
+              <ng-container *ngTemplateOutlet="linkTpl; context: { $implicit: help, close: ctx.close }" />
+            </span>
+          }
           <button hlmBtn variant="destructive" size="sm" type="button" (click)="signOut.emit(); ctx.close()">
             <ng-icon name="lucideLogOut" /> {{ text().signOut }}
           </button>
@@ -325,6 +330,11 @@ export class HlmAccountMenu {
   readonly accountLink = input<AccountMenuLink | null>(null);
   /** Links under the grid. */
   readonly links = input<AccountMenuLink[]>([]);
+  /**
+   * Help / support link (e.g. the help desk's new-request page), shown on the
+   * left of the Sign out row. Its icon must be provided by the app.
+   */
+  readonly helpLink = input<AccountMenuLink | null>(null);
   /** Text overrides. */
   readonly labels = input<Partial<AccountMenuLabels>>({});
   /** Popup alignment to the button. */

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { provideIcons } from '@ng-icons/core';
-import { lucideArrowRight, lucideSettings2, lucideUserCog } from '@ng-icons/lucide';
+import { lucideArrowRight, lucideLifeBuoy, lucideSettings2, lucideUserCog } from '@ng-icons/lucide';
 import {
   type AccountApp,
   type AccountMenuLink,
@@ -40,6 +40,7 @@ const defaultTemplate = `
   [launch]="record"
   [accountLink]="{ label: 'Manage your account', href: '#', newTab: true, icon: 'lucideUserCog' }"
   [links]="links"
+  [helpLink]="{ label: 'Help', href: '#', newTab: true, icon: 'lucideLifeBuoy' }"
   (opened)="load()"
   (organizationChange)="org.set($event)"
   (signOut)="signOut()"
@@ -63,7 +64,7 @@ record = (app: AccountApp) => api.recordLaunch(app.id);
 /** account-menu: Default example. */
 @Component({
   imports: [HlmAccountMenuImports],
-  providers: [provideIcons({ lucideArrowRight, lucideSettings2, lucideUserCog })],
+  providers: [provideIcons({ lucideArrowRight, lucideLifeBuoy, lucideSettings2, lucideUserCog })],
   template: defaultTemplate,
 })
 class AccountMenuDefaultDemo {
