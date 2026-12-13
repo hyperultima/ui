@@ -76,6 +76,15 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: () => import('../../demos/button.demo').then((m) => m.demos),
   },
   {
+    slug: 'button-group',
+    name: 'Button Group',
+    category: 'Forms',
+    description: 'Joins related buttons (and inputs or selects) into one control.',
+    imports: ['HlmButtonGroupImports'],
+    docs: true,
+    demos: () => import('../../demos/button-group.demo').then((m) => m.demos),
+  },
+  {
     slug: 'input',
     name: 'Input',
     category: 'Forms',
@@ -315,6 +324,17 @@ export const COMPONENTS: ComponentEntry[] = [
     docs: true,
     demos: () => import('../../demos/sonner.demo').then((m) => m.demos),
   },
+  {
+    slug: 'command',
+    name: 'Command',
+    category: 'Overlays',
+    description:
+      'A searchable list of commands or pages, inline or as a palette dialog (Ctrl / ⌘ K).',
+    imports: ['HlmCommandImports'],
+    brain: 'command',
+    docs: true,
+    demos: () => import('../../demos/command.demo').then((m) => m.demos),
+  },
 
   // Layout & navigation
   {
@@ -459,6 +479,15 @@ export const COMPONENTS: ComponentEntry[] = [
     imports: ['HlmEmptyImports'],
     docs: true,
     demos: () => import('../../demos/empty.demo').then((m) => m.demos),
+  },
+  {
+    slug: 'kbd',
+    name: 'Kbd',
+    category: 'Data & feedback',
+    description: 'Shows a keyboard key or shortcut.',
+    imports: ['HlmKbdImports'],
+    docs: true,
+    demos: () => import('../../demos/kbd.demo').then((m) => m.demos),
   },
 
   // Utilities
