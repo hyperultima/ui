@@ -149,7 +149,7 @@ The contract (change it with `listPath`, `launchPath` and `map`):
 
 ## Sign in
 
-`<hlm-sign-in>` is a full-page sign-in screen for apps that sign in through an identity provider (one button, then a redirect). Wide screens show two columns: a brand panel (logo, `headline`, `tagline`, `features`, `footnote`) and the sign-in column; phones show the column only, with the logo above the title. Put it alone on the login route.
+`<hlm-sign-in>` is a full-page sign-in screen for apps that sign in through an identity provider (one button, then a redirect). Wide screens show two columns: a brand panel (icon and name, `headline`, `tagline`, `features`, `footnote`) and the sign-in column; phones show the column only, with the icon and name above the title. Put it alone on the login route.
 
 ```html
 <hlm-sign-in
@@ -166,7 +166,7 @@ The contract (change it with `listPath`, `launchPath` and `map`):
 />
 ```
 
-- Inputs: `logo`, `logoDark` (defaults to `logo`; without a logo `appName` is shown as text), `appName` (alt text), `headline`, `tagline`, `features` (`{ title, description?, icon? }`; icons are your app's, default a tick), `footnote`, `title` (`Sign in`), `description`, `buttonLabel` (`Continue with SSO`), `loading` (disables the button and shows a spinner), `links` (`{ label, href, newTab? }`), `themeToggle` (true; uses `HlmThemeService`).
+- Inputs: `logo`, `logoDark` (square icons without text, light and dark mode; `logoDark` defaults to `logo`), `appName` (shown as text beside the icon), `headline`, `tagline`, `features` (`{ title, description?, icon? }`; icons are your app's, default a tick), `footnote`, `title` (`Sign in`), `description`, `buttonLabel` (`Continue with SSO`), `loading` (disables the button and shows a spinner), `links` (`{ label, href, newTab? }`), `themeToggle` (true; uses `HlmThemeService`).
 - Output: `signIn`. Anything inside the element is projected under the button (a note, an error).
 
 ## Theme toggle
