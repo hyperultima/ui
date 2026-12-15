@@ -8,8 +8,11 @@ export type HlmActionButtonState = 'idle' | 'loading' | 'success';
 /**
  * A button for an action with a result. While `loading` is true it is disabled
  * and shows a circular progress icon in place of its icon; when `loading`
- * ends it draws a tick, then goes back to the normal button. For an action
- * without a request (copy to clipboard), call `confirm()` to show the tick.
+ * ends it draws a tick, then goes back to the normal button. The tick only
+ * follows a request the user started by clicking this button (also Enter in
+ * its form): a request started by code (first load, another button) ends
+ * without it. For an action without a request (copy to clipboard), call
+ * `confirm()` to show the tick.
  *
  * Put the button's own icon in as `<ng-icon>`: it sits on the left of the text
  * (text buttons must have one) or alone (icon buttons, `size="icon"`). Set
@@ -32,6 +35,7 @@ export type HlmActionButtonState = 'idle' | 'loading' | 'success';
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.disabled]': 'disabled() || state() !== "idle" ? "" : null',
     '[attr.aria-busy]': 'state() === "loading" ? "true" : null',
+    '(click)': '_clicked = true',
   },
   template: `
     <span
@@ -79,8 +83,12 @@ export type HlmActionButtonState = 'idle' | 'loading' | 'success';
 export class HlmActionButton {
   private readonly _destroyRef = inject(DestroyRef);
   private _timer: ReturnType<typeof setTimeout> | undefined;
+  /** The user clicked the button since the last request started. */
+  protected _clicked = false;
+  /** The running request was started by a click on this button, so it may end with the tick. */
+  private _byUser = false;
 
-  /** True while the request runs. The tick follows when it turns false again. */
+  /** True while the request runs. The tick follows when it turns false again, if a click started it. */
   readonly loading = input(false, { transform: booleanAttribute });
   /** Set with the end of `loading` when the request failed: no tick, back to idle. */
   readonly failed = input(false, { transform: booleanAttribute });
@@ -110,9 +118,12 @@ export class HlmActionButton {
       const loading = this.loading();
       untracked(() => {
         if (loading) {
+          // A click just before (or a confirm dialog after it) makes this the user's request
+          this._byUser = this._clicked;
+          this._clicked = false;
           this._set('loading');
         } else if (this._state() === 'loading') {
-          if (this.failed()) this._set('idle');
+          if (this.failed() || !this._byUser) this._set('idle');
           else this.confirm();
         }
       });

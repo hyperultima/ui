@@ -134,7 +134,7 @@ The contract (change it with `listPath`, `launchPath` and `map`):
 
 ## Action button
 
-`<button hlmActionBtn>` is a button for an action with a result. While `loading` is true it is disabled and its icon is replaced by a circular progress icon; when `loading` turns false it draws a tick for 1.4 s (`successMs`) and returns to the normal button. It takes the `variant` and `size` of `hlmBtn`, also the icon sizes.
+`<button hlmActionBtn>` is a button for an action with a result. While `loading` is true it is disabled and its icon is replaced by a circular progress icon; when `loading` turns false it draws a tick for 1.4 s (`successMs`) and returns to the normal button. The tick only follows a request the user started by clicking the button (or pressing Enter in its form): when code sets `loading` (first load of a page, another button sharing the signal) the button shows the progress icon but ends without the tick. It takes the `variant` and `size` of `hlmBtn`, also the icon sizes.
 
 ```html
 <button hlmActionBtn [loading]="saving()" (click)="save()">
