@@ -318,7 +318,8 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: 'sonner',
     name: 'Sonner (Toast)',
     category: 'Overlays',
-    description: 'Brief notifications. Add <hlm-toaster /> once, then call toast().',
+    description:
+      'Brief notifications with an icon per kind. Add <hlm-toaster /> once, then call toast.success(), toast.info(), toast.warning() or toast.error().',
     imports: ['HlmToasterImports'],
     brain: 'sonner',
     docs: true,
@@ -519,6 +520,16 @@ export const COMPONENTS: ComponentEntry[] = [
     imports: ['HlmActionButtonImports'],
     docs: false,
     demos: () => import('../../demos/action-button.demo').then((m) => m.demos),
+  },
+  {
+    slug: 'sign-in',
+    name: 'Sign In',
+    category: 'Utilities',
+    description:
+      'Full-page sign-in screen for single sign-on: brand panel (logo, headline, features) on wide screens, one sign-in button with a loading state, links and a theme toggle.',
+    imports: ['HlmSignInImports'],
+    docs: false,
+    demos: () => import('../../demos/sign-in.demo').then((m) => m.demos),
   },
   {
     slug: 'theme-toggle',
