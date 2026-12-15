@@ -31,10 +31,10 @@ export interface HlmSignInLink {
 /**
  * Full-page sign-in screen for apps that sign in through an identity provider.
  *
- * Wide screens get two columns: a brand panel (logo, headline, tagline, a few
+ * Wide screens get two columns: a brand panel (icon and name, headline, tagline, a few
  * features, a footnote) on a faint dotted background with a glow in the
  * primary colour, and the sign-in column. Phones get the sign-in column only,
- * with the logo above the title. The column holds the title, description,
+ * with the icon and name above the title. The column holds the title, description,
  * one full-width button (`signIn`), anything you project (a note, an error)
  * and the links. A theme toggle sits in the top corner unless `themeToggle`
  * is false.
@@ -71,7 +71,7 @@ export interface HlmSignInLink {
         ></div>
 
         <div class="relative">
-          <ng-container *ngTemplateOutlet="logoTpl; context: { size: 'h-8' }" />
+          <ng-container *ngTemplateOutlet="logoTpl; context: { size: 'size-10' }" />
         </div>
 
         <div class="animate-in fade-in slide-in-from-bottom-2 relative max-w-md space-y-6 duration-500">
@@ -117,7 +117,7 @@ export interface HlmSignInLink {
           class="animate-in fade-in slide-in-from-bottom-2 mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 py-10 duration-500"
         >
           <div class="lg:hidden">
-            <ng-container *ngTemplateOutlet="logoTpl; context: { size: 'h-8' }" />
+            <ng-container *ngTemplateOutlet="logoTpl; context: { size: 'size-10' }" />
           </div>
 
           <div class="space-y-1.5">
@@ -167,21 +167,22 @@ export interface HlmSignInLink {
     </div>
 
     <ng-template #logoTpl let-size="size">
-      @if (logo()) {
-        <img [class]="size + ' w-auto dark:hidden'" [src]="logo()" [alt]="appName()" />
-        <img [class]="'hidden ' + size + ' w-auto dark:block'" [src]="darkLogo()" [alt]="appName()" />
-      } @else {
+      <div class="flex items-center gap-3">
+        @if (logo()) {
+          <img [class]="size + ' shrink-0 dark:hidden'" [src]="logo()" alt="" />
+          <img [class]="'hidden ' + size + ' shrink-0 dark:block'" [src]="darkLogo()" alt="" />
+        }
         <span class="text-lg font-semibold tracking-tight">{{ appName() }}</span>
-      }
+      </div>
     </ng-template>
   `,
 })
 export class HlmSignIn {
-  /** Logo for light mode (an image URL); without one the app name is shown as text */
+  /** Square app icon for light mode (an image URL, no text in it); optional */
   public readonly logo = input<string>('');
-  /** Logo for dark mode (default: `logo`) */
+  /** Icon for dark mode (default: `logo`) */
   public readonly logoDark = input<string>('');
-  /** App name: the logo's alt text, or the text shown without a logo */
+  /** App name, shown as text beside the icon */
   public readonly appName = input<string>('');
 
   /** Brand panel: large headline */

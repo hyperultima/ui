@@ -156,12 +156,22 @@ const LAUNCH_WAIT_MS = 800;
                         @if (appIcon(); as custom) {
                           <ng-container *ngTemplateOutlet="custom.template; context: { $implicit: app }" />
                         } @else if (app.iconUrl && !broken().has(app.id)) {
+                          <!-- A separate dark-mode icon replaces the light one under .dark -->
+                          @let dark = app.iconDarkUrl && app.iconDarkUrl !== app.iconUrl && !broken().has(app.id + ':dark') ? app.iconDarkUrl : null;
                           <img
                             [src]="app.iconUrl"
                             alt=""
-                            class="size-10 rounded-xl object-contain"
+                            [class]="'size-10 rounded-xl object-contain' + (dark ? ' dark:hidden' : '')"
                             (error)="markBroken(app.id)"
                           />
+                          @if (dark) {
+                            <img
+                              [src]="dark"
+                              alt=""
+                              class="hidden size-10 rounded-xl object-contain dark:block"
+                              (error)="markBroken(app.id + ':dark')"
+                            />
+                          }
                         } @else {
                           <span
                             class="bg-primary text-primary-foreground flex size-10 items-center justify-center rounded-xl font-semibold"

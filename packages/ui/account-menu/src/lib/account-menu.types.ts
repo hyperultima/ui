@@ -28,6 +28,8 @@ export interface AccountApp {
   description?: string | null;
   /** Icon or logo image; without one (or when it fails) a coloured tile with the first letter is shown. */
   iconUrl?: string | null;
+  /** Icon for dark mode (the theme's `.dark` class); `iconUrl` is used without it. */
+  iconDarkUrl?: string | null;
   /** Tile colour behind the letter fallback (any CSS colour). */
   color?: string | null;
   favorite?: boolean;

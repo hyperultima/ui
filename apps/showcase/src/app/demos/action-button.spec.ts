@@ -29,6 +29,7 @@ describe('HlmActionButton', () => {
     const { fixture, button } = setup();
     expect(button.disabled).toBe(false);
 
+    button.click();
     fixture.componentInstance.loading.set(true);
     fixture.detectChanges();
     expect(button.dataset['state']).toBe('loading');
@@ -46,11 +47,34 @@ describe('HlmActionButton', () => {
 
   it('skips the tick when the request failed', () => {
     const { fixture, button } = setup();
+    button.click();
     fixture.componentInstance.loading.set(true);
     fixture.detectChanges();
     fixture.componentInstance.failed.set(true);
     fixture.componentInstance.loading.set(false);
     fixture.detectChanges();
+    expect(button.dataset['state']).toBe('idle');
+  });
+
+  it('skips the tick when the request was not started by a click', () => {
+    const { fixture, button } = setup();
+    fixture.componentInstance.loading.set(true);
+    fixture.detectChanges();
+    expect(button.dataset['state']).toBe('loading');
+    fixture.componentInstance.loading.set(false);
+    fixture.detectChanges();
+    expect(button.dataset['state']).toBe('idle');
+  });
+
+  it('a click counts for the next request only', () => {
+    const { fixture, button } = setup();
+    button.click();
+    for (let i = 0; i < 2; i++) {
+      fixture.componentInstance.loading.set(true);
+      fixture.detectChanges();
+      fixture.componentInstance.loading.set(false);
+      fixture.detectChanges();
+    }
     expect(button.dataset['state']).toBe('idle');
   });
 

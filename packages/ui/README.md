@@ -96,7 +96,7 @@ import { HlmAccountMenuImports, type AccountApp } from '@hyperultima/ui/account-
 | `align` | `'start' \| 'center' \| 'end'` | `'end'` | Popup alignment |
 | `theme` | `boolean` | `false` | Light / dark / system switch above sign out (the kit's `HlmThemeService`), so the top bar needs no separate theme toggle |
 
-Outputs: `opened` (load or refresh `apps` here), `organizationChange` (organization id), `signOut`. Anything inside the element is projected above Sign out; give each projected row `flex h-10 items-center border-t px-4` so it matches the links, theme and Sign out rows (all 40 px). Custom app icons: `<ng-template hlmAccountMenuAppIcon let-app>…</ng-template>`; without one, `iconUrl` is shown as an image, else a tile with the first letter on `color`. Icons named in `links` and `helpLink` must be provided by your app (`provideIcons`). Add `provideSpartanHlm()` so toasts stay above the popup.
+Outputs: `opened` (load or refresh `apps` here), `organizationChange` (organization id), `signOut`. Anything inside the element is projected above Sign out; give each projected row `flex h-10 items-center border-t px-4` so it matches the links, theme and Sign out rows (all 40 px). Custom app icons: `<ng-template hlmAccountMenuAppIcon let-app>…</ng-template>`; without one, `iconUrl` is shown as an image (`iconDarkUrl` instead under the `.dark` class, when set), else a tile with the first letter on `color`. Icons named in `links` and `helpLink` must be provided by your app (`provideIcons`). Add `provideSpartanHlm()` so toasts stay above the popup.
 
 ### From OIDC claims
 
@@ -128,13 +128,13 @@ recordLaunch = (app: AccountApp) => launcher.launch(app);
 
 The contract (change it with `listPath`, `launchPath` and `map`):
 
-- `GET {baseUrl}/applications` → `200` with a JSON array of the user's apps. Each item: `id`, `name`, `url`, and optionally `description`, `icon_url` (an image URL; `image_url` also works), `color`, `favorite`, `last_opened_at` (ISO date), `open_in_new_tab`. camelCase names (`iconUrl`, `lastUsedAt`, `newTab`) are accepted too.
+- `GET {baseUrl}/applications` → `200` with a JSON array of the user's apps. Each item: `id`, `name`, `url`, and optionally `description`, `icon_url` (an image URL; `image_url` also works), `icon_dark_url` (the icon for dark mode; `image_dark_url` also works), `color`, `favorite`, `last_opened_at` (ISO date), `open_in_new_tab`. camelCase names (`iconUrl`, `iconDarkUrl`, `lastUsedAt`, `newTab`) are accepted too.
 - `POST {baseUrl}/applications/{id}/open` → any `2xx`. Records a launch; failures are ignored.
 - Called from the browser with `Authorization: Bearer <token>` and no cookies, so the API must allow your app's origin (CORS). Icons are loaded by `<img>`, without the token: serve them publicly.
 
 ## Action button
 
-`<button hlmActionBtn>` is a button for an action with a result. While `loading` is true it is disabled and its icon is replaced by a circular progress icon; when `loading` turns false it draws a tick for 1.4 s (`successMs`) and returns to the normal button. It takes the `variant` and `size` of `hlmBtn`, also the icon sizes.
+`<button hlmActionBtn>` is a button for an action with a result. While `loading` is true it is disabled and its icon is replaced by a circular progress icon; when `loading` turns false it draws a tick for 1.4 s (`successMs`) and returns to the normal button. The tick only follows a request the user started by clicking the button (or pressing Enter in its form): when code sets `loading` (first load of a page, another button sharing the signal) the button shows the progress icon but ends without the tick. It takes the `variant` and `size` of `hlmBtn`, also the icon sizes.
 
 ```html
 <button hlmActionBtn [loading]="saving()" (click)="save()">
@@ -149,7 +149,7 @@ The contract (change it with `listPath`, `launchPath` and `map`):
 
 ## Sign in
 
-`<hlm-sign-in>` is a full-page sign-in screen for apps that sign in through an identity provider (one button, then a redirect). Wide screens show two columns: a brand panel (logo, `headline`, `tagline`, `features`, `footnote`) and the sign-in column; phones show the column only, with the logo above the title. Put it alone on the login route.
+`<hlm-sign-in>` is a full-page sign-in screen for apps that sign in through an identity provider (one button, then a redirect). Wide screens show two columns: a brand panel (icon and name, `headline`, `tagline`, `features`, `footnote`) and the sign-in column; phones show the column only, with the icon and name above the title. Put it alone on the login route.
 
 ```html
 <hlm-sign-in
@@ -166,7 +166,7 @@ The contract (change it with `listPath`, `launchPath` and `map`):
 />
 ```
 
-- Inputs: `logo`, `logoDark` (defaults to `logo`; without a logo `appName` is shown as text), `appName` (alt text), `headline`, `tagline`, `features` (`{ title, description?, icon? }`; icons are your app's, default a tick), `footnote`, `title` (`Sign in`), `description`, `buttonLabel` (`Continue with SSO`), `loading` (disables the button and shows a spinner), `links` (`{ label, href, newTab? }`), `themeToggle` (true; uses `HlmThemeService`).
+- Inputs: `logo`, `logoDark` (square icons without text, light and dark mode; `logoDark` defaults to `logo`), `appName` (shown as text beside the icon), `headline`, `tagline`, `features` (`{ title, description?, icon? }`; icons are your app's, default a tick), `footnote`, `title` (`Sign in`), `description`, `buttonLabel` (`Continue with SSO`), `loading` (disables the button and shows a spinner), `links` (`{ label, href, newTab? }`), `themeToggle` (true; uses `HlmThemeService`).
 - Output: `signIn`. Anything inside the element is projected under the button (a note, an error).
 
 ## Theme toggle
