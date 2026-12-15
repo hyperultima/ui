@@ -27,7 +27,7 @@ const text = (v: unknown) => (typeof v === 'string' && v ? v : null);
 /**
  * Default mapping for a launcher API item. Accepts camelCase or snake_case:
  * `id`, `name`, `url`, `description`, `iconUrl` / `icon_url` (or `imageUrl` /
- * `image_url`), `color`, `favorite`, `lastUsedAt` / `last_used_at` /
+ * `image_url`), `iconDarkUrl` / `icon_dark_url` (or `imageDarkUrl` / `image_dark_url`), `color`, `favorite`, `lastUsedAt` / `last_used_at` /
  * `last_opened_at`, `newTab` / `new_tab` / `open_in_new_tab`.
  */
 export function mapLauncherApp(item: Record<string, unknown>): AccountApp {
@@ -41,6 +41,11 @@ export function mapLauncherApp(item: Record<string, unknown>): AccountApp {
       text(item['icon_url']) ??
       text(item['imageUrl']) ??
       text(item['image_url']),
+    iconDarkUrl:
+      text(item['iconDarkUrl']) ??
+      text(item['icon_dark_url']) ??
+      text(item['imageDarkUrl']) ??
+      text(item['image_dark_url']),
     color: text(item['color']),
     favorite: !!item['favorite'],
     lastUsedAt:
