@@ -318,7 +318,8 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: 'sonner',
     name: 'Sonner (Toast)',
     category: 'Overlays',
-    description: 'Brief notifications. Add <hlm-toaster /> once, then call toast().',
+    description:
+      'Brief notifications with an icon per kind. Add <hlm-toaster /> once, then call toast.success(), toast.info(), toast.warning() or toast.error().',
     imports: ['HlmToasterImports'],
     brain: 'sonner',
     docs: true,

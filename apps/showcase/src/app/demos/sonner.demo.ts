@@ -5,16 +5,21 @@ import type { Demo } from '../common/registry/registry';
 
 /** Template of the "Default" example, rendered and shown as code. */
 const defaultTemplate = `
-<button hlmBtn variant="outline" (click)="show()">Show toast</button>
 <button hlmBtn variant="outline" (click)="success()">Success</button>
+<button hlmBtn variant="outline" (click)="info()">Info</button>
+<button hlmBtn variant="outline" (click)="warning()">Warning</button>
+<button hlmBtn variant="outline" (click)="error()">Error</button>
 `;
 
 const defaultTemplateScript = `
 // Once, in the app's root template: <hlm-toaster />
 import { toast } from '@spartan-ng/brain/sonner';
 
-toast('Tenant has been created', { description: 'Linked to the "acme" organization.' });
-toast.success('Settings saved');
+// Always pick the kind: each one shows its icon. A plain toast() has none.
+toast.success('Tenant has been created', { description: 'Linked to the "acme" organization.' });
+toast.info('A new version is ready');
+toast.warning('The draft changed while you were away');
+toast.error('Could not reach the server');
 `;
 
 /** sonner: Default example. */
@@ -23,17 +28,29 @@ toast.success('Settings saved');
   template: defaultTemplate,
 })
 class SonnerDefaultDemo {
-  /** Plain toast with a description and an action. */
-  show(): void {
-    toast('Tenant has been created', {
+  /** Success: something the user did worked (tick icon). */
+  success(): void {
+    toast.success('Tenant has been created', {
       description: 'Linked to the "acme" organization.',
       action: { label: 'Undo', onClick: () => undefined },
     });
   }
 
-  /** Success variant. */
-  success(): void {
-    toast.success('Settings saved');
+  /** Info: news that needs no action (info icon). */
+  info(): void {
+    toast.info('A new version is ready', { description: 'Reload to use it.' });
+  }
+
+  /** Warning: it worked, but something needs attention (triangle icon). */
+  warning(): void {
+    toast.warning('The draft changed while you were away', {
+      description: 'Your copy was kept as a version.',
+    });
+  }
+
+  /** Error: it failed (stop icon). */
+  error(): void {
+    toast.error('Could not reach the server', { description: 'Request id 7f3a…' });
   }
 }
 
