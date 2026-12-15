@@ -522,6 +522,16 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: () => import('../../demos/action-button.demo').then((m) => m.demos),
   },
   {
+    slug: 'sign-in',
+    name: 'Sign In',
+    category: 'Utilities',
+    description:
+      'Full-page sign-in screen for single sign-on: brand panel (logo, headline, features) on wide screens, one sign-in button with a loading state, links and a theme toggle.',
+    imports: ['HlmSignInImports'],
+    docs: false,
+    demos: () => import('../../demos/sign-in.demo').then((m) => m.demos),
+  },
+  {
     slug: 'theme-toggle',
     name: 'Theme Toggle',
     category: 'Utilities',

@@ -49,7 +49,7 @@ import { HlmButtonImports } from '@hyperultima/ui/button';
 export class SaveComponent {}
 ```
 
-Entry points: account-menu, accordion, action-button, autocomplete, avatar, badge, breadcrumb, button, calendar, card, checkbox, collapsible, context-menu, date-picker, dialog, dropdown-menu, empty, field, hover-card, input, input-group, label, pagination, popover, progress, radio-group, select, separator, sheet, sidebar, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, theme-toggle, toggle, toggle-group, tooltip, utils.
+Entry points: account-menu, accordion, action-button, autocomplete, avatar, badge, breadcrumb, button, calendar, card, checkbox, collapsible, context-menu, date-picker, dialog, dropdown-menu, empty, field, hover-card, input, input-group, label, pagination, popover, progress, radio-group, select, separator, sheet, sidebar, sign-in, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, theme-toggle, toggle, toggle-group, tooltip, utils.
 
 The APIs are Spartan's: see `https://www.spartan.ng/components/<name>`. Three entry points are this kit's own, documented below: `account-menu`, `action-button` and `theme-toggle`.
 
@@ -146,6 +146,28 @@ The contract (change it with `listPath`, `launchPath` and `map`):
 - Text buttons carry their icon on the left (an `<ng-icon>` as the first child), so the spinner and tick take its place without moving the text. Icon buttons (`size="icon"`) hold the icon alone.
 - Request failed: set `[failed]="true"` when `loading` ends to skip the tick and show the error your own way.
 - No request, only a result (copy to clipboard): `#b="hlmActionBtn"` and call `b.confirm()`.
+
+## Sign in
+
+`<hlm-sign-in>` is a full-page sign-in screen for apps that sign in through an identity provider (one button, then a redirect). Wide screens show two columns: a brand panel (logo, `headline`, `tagline`, `features`, `footnote`) and the sign-in column; phones show the column only, with the logo above the title. Put it alone on the login route.
+
+```html
+<hlm-sign-in
+  logo="/assets/logo/app.svg"
+  logoDark="/assets/logo/app-dark.svg"
+  appName="Acme"
+  headline="Everything your team runs, in one place"
+  tagline="One account for every app."
+  [features]="[{ icon: 'lucideKeyRound', title: 'Single sign-on', description: 'One account for every app.' }]"
+  footnote="© Acme Inc."
+  [links]="[{ label: 'Privacy', href: '/privacy' }]"
+  [loading]="redirecting()"
+  (signIn)="login()"
+/>
+```
+
+- Inputs: `logo`, `logoDark` (defaults to `logo`; without a logo `appName` is shown as text), `appName` (alt text), `headline`, `tagline`, `features` (`{ title, description?, icon? }`; icons are your app's, default a tick), `footnote`, `title` (`Sign in`), `description`, `buttonLabel` (`Continue with SSO`), `loading` (disables the button and shows a spinner), `links` (`{ label, href, newTab? }`), `themeToggle` (true; uses `HlmThemeService`).
+- Output: `signIn`. Anything inside the element is projected under the button (a note, an error).
 
 ## Theme toggle
 
