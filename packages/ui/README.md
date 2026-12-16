@@ -82,8 +82,8 @@ import { HlmAccountMenuImports, type AccountApp } from '@hyperultima/ui/account-
 | --- | --- | --- | --- |
 | `user` | `AccountMenuUser` | required | `name`, `email?`, `avatarUrl?`, `initials?` (otherwise from the name or email) |
 | `roleGroups` | `AccountRoleGroup[]` | `[]` | Shown in the shield icon's tooltip; the icon is hidden when every group is empty |
-| `organizations` | `AccountOrganization[]` | `[]` | Badges under the email |
-| `currentOrganization` | `string \| null` | `null` | Highlighted when switchable |
+| `organizations` | `AccountOrganization[]` | `[]` | Under the email: one badge (the current organization, else the first) and `+n` for the rest, listed on hover; clicking `+n` shows them all |
+| `currentOrganization` | `string \| null` | `null` | Shown first; highlighted when switchable |
 | `organizationSwitchable` | `boolean` | `false` | Badges become buttons emitting `organizationChange` (with more than one) |
 | `apps` | `AccountApp[] \| null \| undefined` | `undefined` | `undefined` hides the grid, `null` shows loading placeholders, `[]` the empty text |
 | `appsSort` | `'usage' \| 'none' \| (a, b) => number` | `'usage'` | `usage`: favourites, then most recently used |
