@@ -92,6 +92,7 @@ import { HlmAccountMenuImports, type AccountApp } from '@hyperultima/ui/account-
 | `accountLink` | `AccountMenuLink \| null` | `null` | Prominent button under the user |
 | `links` | `AccountMenuLink[]` | `[]` | Row under the grid. `href` for a link, `action` for anything else (router navigation) |
 | `helpLink` | `AccountMenuLink \| null` | `null` | Help / support link on the left of the Sign out row (e.g. a help desk's new-request page, `newTab: true`) |
+| `version` | `string \| null` | `null` | Version of the running app (e.g. `1.4.0+abc1234`), shown under a "Version" heading (label `version`) in the roles tooltip of the shield icon; the icon also shows when there are no roles |
 | `labels` | `Partial<AccountMenuLabels>` | English | Every text, for translation |
 | `align` | `'start' \| 'center' \| 'end'` | `'end'` | Popup alignment |
 | `theme` | `boolean` | `false` | Light / dark / system switch above sign out (the kit's `HlmThemeService`), so the top bar needs no separate theme toggle |
