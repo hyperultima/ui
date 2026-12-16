@@ -97,9 +97,9 @@ const LAUNCH_WAIT_MS = 800;
               @if (user().email) {
                 <p class="text-muted-foreground truncate text-sm">{{ user().email }}</p>
               }
-              @if (organizations().length) {
+              @if (shownOrganizations(); as orgs) {
                 <div class="mt-1.5 flex flex-wrap items-center gap-1">
-                  @for (org of organizations(); track org.id) {
+                  @for (org of orgs; track org.id) {
                     @if (switchable()) {
                       <button
                         type="button"
@@ -116,6 +116,20 @@ const LAUNCH_WAIT_MS = 800;
                         <ng-icon name="lucideBuilding2" /> {{ org.name }}
                       </span>
                     }
+                  }
+                  @if (hiddenOrganizations().length) {
+                    <!-- The rest on hover; a click lists them all (to switch, when switchable) -->
+                    <button
+                      type="button"
+                      hlmBadge
+                      variant="outline"
+                      class="cursor-pointer"
+                      [hlmTooltip]="orgsTip"
+                      [attr.aria-label]="hiddenOrganizations().length + ' more: ' + hiddenNames()"
+                      (click)="allOrganizations.set(true)"
+                    >
+                      +{{ hiddenOrganizations().length }}
+                    </button>
                   }
                 </div>
               }
@@ -300,6 +314,14 @@ const LAUNCH_WAIT_MS = 800;
       }
     </ng-template>
 
+    <ng-template #orgsTip>
+      <ul class="max-w-64 space-y-0.5 py-0.5 text-xs">
+        @for (org of hiddenOrganizations(); track org.id) {
+          <li class="truncate">{{ org.name }}</li>
+        }
+      </ul>
+    </ng-template>
+
     <ng-template #rolesTip>
       <div class="max-w-64 space-y-2 py-0.5 text-xs">
         @for (group of roleGroups(); track group.label) {
@@ -389,6 +411,32 @@ export class HlmAccountMenu {
   protected readonly switchable = computed(
     () => this.organizationSwitchable() && this.organizations().length > 1,
   );
+  /** Shows every organization badge instead of one and "+n" (after a click on "+n") */
+  protected readonly allOrganizations = signal(false);
+  /** The organization shown first: the current one, else the first */
+  private readonly _firstOrganization = computed(
+    () => this.organizations().find((o) => o.id === this.currentOrganization()) ?? this.organizations()[0],
+  );
+  /** Every organization but the first */
+  private readonly _otherOrganizations = computed(() =>
+    this.organizations().filter((o) => o !== this._firstOrganization()),
+  );
+  /** Badges shown: one organization (the current one), or all after "+n" was clicked */
+  protected readonly shownOrganizations = computed(() => {
+    const first = this._firstOrganization();
+    if (!first) return null;
+    return this.allOrganizations() ? [first, ...this._otherOrganizations()] : [first];
+  });
+  /** Organizations behind "+n", listed in its tooltip */
+  protected readonly hiddenOrganizations = computed(() =>
+    this.allOrganizations() ? [] : this._otherOrganizations(),
+  );
+  /** Names behind "+n", for screen readers */
+  protected readonly hiddenNames = computed(() =>
+    this.hiddenOrganizations()
+      .map((o) => o.name)
+      .join(', '),
+  );
   protected readonly hasRoles = computed(() => this.roleGroups().some((g) => g.roles.length));
   protected readonly rolesLabel = computed(
     () =>
@@ -411,6 +459,8 @@ export class HlmAccountMenu {
   /** Emits `opened` when the popup opens */
   protected onState(state: string) {
     if (state === 'open') this.opened.emit();
+    // Back to one badge and "+n" for the next time it opens
+    if (state === 'closed') this.allOrganizations.set(false);
   }
 
   /** Remembers an app whose image failed */
