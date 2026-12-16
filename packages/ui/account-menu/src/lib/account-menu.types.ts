@@ -71,6 +71,8 @@ export interface AccountMenuLabels {
   system: string;
   light: string;
   dark: string;
+  /** Heading of the version in the tooltip (`version` input). */
+  version: string;
 }
 
 export const DEFAULT_ACCOUNT_MENU_LABELS: AccountMenuLabels = {
@@ -84,4 +86,5 @@ export const DEFAULT_ACCOUNT_MENU_LABELS: AccountMenuLabels = {
   system: 'System',
   light: 'Light',
   dark: 'Dark',
+  version: 'Version',
 };

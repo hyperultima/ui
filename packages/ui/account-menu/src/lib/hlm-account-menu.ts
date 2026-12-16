@@ -120,7 +120,7 @@ const LAUNCH_WAIT_MS = 800;
                 </div>
               }
             </div>
-            @if (hasRoles()) {
+            @if (hasRoles() || version()) {
               <button
                 type="button"
                 class="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 rounded-md p-1 outline-none focus-visible:ring-3"
@@ -308,6 +308,12 @@ const LAUNCH_WAIT_MS = 800;
             <p>{{ group.roles.join(', ') || text().noRoles }}</p>
           </div>
         }
+        @if (version(); as v) {
+          <div>
+            <p class="font-semibold">{{ text().version }}</p>
+            <p>{{ v }}</p>
+          </div>
+        }
       </div>
     </ng-template>
   `,
@@ -345,6 +351,11 @@ export class HlmAccountMenu {
    * left of the Sign out row. Its icon must be provided by the app.
    */
   readonly helpLink = input<AccountMenuLink | null>(null);
+  /**
+   * Version of the running app (e.g. `1.4.0+abc1234`), shown in the tooltip of
+   * the shield icon (with the roles) so users can quote it to support.
+   */
+  readonly version = input<string | null>(null);
   /** Text overrides. */
   readonly labels = input<Partial<AccountMenuLabels>>({});
   /** Popup alignment to the button. */
@@ -384,7 +395,8 @@ export class HlmAccountMenu {
       `${this.text().roles}. ` +
       this.roleGroups()
         .map((g) => `${g.label}: ${g.roles.join(', ') || this.text().noRoles}`)
-        .join('. '),
+        .join('. ') +
+      (this.version() ? `. ${this.text().version}: ${this.version()}` : ''),
   );
   protected readonly sortedApps = computed(() => {
     const apps = this.apps();

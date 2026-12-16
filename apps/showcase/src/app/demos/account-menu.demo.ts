@@ -32,6 +32,7 @@ const defaultTemplate = `
   [currentOrganization]="org()"
   organizationSwitchable
   theme
+  version="1.4.0+abc1234"
   [roleGroups]="[
     { label: 'Roles', roles: ['editor', 'viewer', 'billing'] },
     { label: 'This app', roles: ['admin'] }
