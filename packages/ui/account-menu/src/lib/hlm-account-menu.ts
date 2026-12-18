@@ -73,7 +73,14 @@ const LAUNCH_WAIT_MS = 800;
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'data-slot': 'account-menu', class: 'inline-flex' },
   template: `
-    <hlm-popover [align]="align()" sideOffset="8" (stateChanged)="onState($event)">
+    <!-- Focus the popup itself, not its first tabbable element: that is the roles / +n icon
+         and focusing it would open its tooltip the moment the menu opens. Tab still reaches it. -->
+    <hlm-popover
+      [align]="align()"
+      sideOffset="8"
+      autoFocus="dialog"
+      (stateChanged)="onState($event)"
+    >
       <button
         hlmPopoverTrigger
         type="button"
