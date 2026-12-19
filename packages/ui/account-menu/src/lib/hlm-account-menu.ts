@@ -73,12 +73,12 @@ const LAUNCH_WAIT_MS = 800;
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'data-slot': 'account-menu', class: 'inline-flex' },
   template: `
-    <!-- Focus the popup itself, not its first tabbable element: that is the roles / +n icon
-         and focusing it would open its tooltip the moment the menu opens. Tab still reaches it. -->
+    <!-- The popover focuses its first tabbable element when it opens (autoFocus is a boolean here,
+         a string like "dialog" counts as true). The roles and +n icons come first and open their
+         tooltip on focus, so they are tabindex -1: hover and aria-label still work. -->
     <hlm-popover
       [align]="align()"
       sideOffset="8"
-      autoFocus="dialog"
       (stateChanged)="onState($event)"
     >
       <button
@@ -128,6 +128,7 @@ const LAUNCH_WAIT_MS = 800;
                     <!-- The rest on hover; a click lists them all (to switch, when switchable) -->
                     <button
                       type="button"
+                      tabindex="-1"
                       hlmBadge
                       variant="outline"
                       class="cursor-pointer"
@@ -144,6 +145,7 @@ const LAUNCH_WAIT_MS = 800;
             @if (hasRoles() || version()) {
               <button
                 type="button"
+                tabindex="-1"
                 class="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 rounded-md p-1 outline-none focus-visible:ring-3"
                 [hlmTooltip]="rolesTip"
                 [attr.aria-label]="rolesLabel()"
