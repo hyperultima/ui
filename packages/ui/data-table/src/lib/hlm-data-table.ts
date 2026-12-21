@@ -19,15 +19,18 @@ import {
   lucideChevronLeft,
   lucideChevronRight,
   lucideChevronsUpDown,
+  lucideEllipsis,
   lucideInbox,
 } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@hyperultima/ui/button';
 import { HlmButtonGroupImports } from '@hyperultima/ui/button-group';
+import { HlmContextMenuTrigger } from '@hyperultima/ui/context-menu';
+import { HlmDropdownMenuTrigger } from '@hyperultima/ui/dropdown-menu';
 import { HlmEmptyImports } from '@hyperultima/ui/empty';
 import { HlmSkeletonImports } from '@hyperultima/ui/skeleton';
 import { HlmTableImports } from '@hyperultima/ui/table';
 import type { DataTableBreakpoint, DataTableColumn, DataTableSort } from './data-table.types';
-import { HlmDataTableCell, HlmDataTableEmpty } from './hlm-data-table-cell';
+import { HlmDataTableCell, HlmDataTableEmpty, HlmDataTableRowMenu } from './hlm-data-table-cell';
 
 /** Classes that hide a column below a breakpoint (literal, so Tailwind generates them). */
 const HIDE_BELOW: Record<DataTableBreakpoint, string> = {
@@ -51,7 +54,9 @@ const compare = (a: unknown, b: unknown): number => {
  * cells from `hlmDataTableCell` templates, skeleton rows while `data` is null,
  * an empty state when it is empty, sortable headers, optional paging (client
  * side, or server side with `total`) and clickable or linked rows. Scrolls
- * sideways on narrow screens; columns can hide below a breakpoint.
+ * sideways on narrow screens; columns can hide below a breakpoint. Row actions
+ * (`hlmDataTableRowMenu`) appear behind a "⋮" button and, the same, as the
+ * context menu of the row.
  */
 @Component({
   selector: 'hlm-data-table',
@@ -61,6 +66,8 @@ const compare = (a: unknown, b: unknown): number => {
     NgIcon,
     HlmButtonImports,
     HlmButtonGroupImports,
+    HlmContextMenuTrigger,
+    HlmDropdownMenuTrigger,
     HlmEmptyImports,
     HlmSkeletonImports,
     HlmTableImports,
@@ -72,6 +79,7 @@ const compare = (a: unknown, b: unknown): number => {
       lucideChevronLeft,
       lucideChevronRight,
       lucideChevronsUpDown,
+      lucideEllipsis,
       lucideInbox,
     }),
   ],
@@ -128,6 +136,9 @@ const compare = (a: unknown, b: unknown): number => {
                     }
                   </th>
                 }
+                @if (rowMenu()) {
+                  <th hlmTh class="w-12"><span class="sr-only">{{ menuLabel() }}</span></th>
+                }
               </tr>
             </thead>
             <tbody hlmTBody>
@@ -139,6 +150,9 @@ const compare = (a: unknown, b: unknown): number => {
                         <hlm-skeleton class="inline-block h-4 w-full max-w-28" />
                       </td>
                     }
+                    @if (rowMenu()) {
+                      <td hlmTd class="w-12"></td>
+                    }
                   </tr>
                 }
               } @else {
@@ -149,6 +163,9 @@ const compare = (a: unknown, b: unknown): number => {
                     [class.hover:bg-muted/50]="clickable()"
                     [attr.tabindex]="clickable() ? 0 : null"
                     [routerLink]="rowLink() ? rowLink()!(row) : null"
+                    [hlmContextMenuTrigger]="rowMenu()?.template ?? null"
+                    [hlmContextMenuTriggerData]="{ $implicit: row }"
+                    [disabled]="!rowMenu() || !menuFor()(row)"
                     (click)="rowClick.emit(row)"
                     (keydown.enter)="rowClick.emit(row)"
                   >
@@ -160,6 +177,26 @@ const compare = (a: unknown, b: unknown): number => {
                           />
                         } @else {
                           {{ valueOf(col, row) ?? '' }}
+                        }
+                      </td>
+                    }
+                    @if (rowMenu(); as menu) {
+                      <td hlmTd class="w-12 text-right">
+                        @if (menuFor()(row)) {
+                          <button
+                            type="button"
+                            hlmBtn
+                            size="icon-sm"
+                            variant="ghost"
+                            [attr.aria-label]="menuLabel()"
+                            [hlmDropdownMenuTrigger]="menu.template"
+                            [hlmDropdownMenuTriggerData]="{ $implicit: row }"
+                            align="end"
+                            (click)="$event.stopPropagation()"
+                            (keydown.enter)="$event.stopPropagation()"
+                          >
+                            <ng-icon name="lucideEllipsis" />
+                          </button>
                         }
                       </td>
                     }
@@ -234,11 +271,18 @@ export class HlmDataTable<T> {
   /** Text of the row count under the table. */
   readonly countLabel = input<(count: number) => string>((n) => `${n} ${n === 1 ? 'result' : 'results'}`);
 
+  /** Accessible name of the "⋮" button of the row menu (an `hlmDataTableRowMenu` template). */
+  readonly menuLabel = input('Row actions');
+  /** Rows that have no actions return false: no "⋮" button and no context menu for them. */
+  readonly menuFor = input<(row: T) => boolean>(() => true);
+
   /** A row was clicked or Enter was pressed on it. */
   readonly rowClick = output<T>();
 
   private readonly _cells = contentChildren(HlmDataTableCell);
   protected readonly emptyTpl = contentChild(HlmDataTableEmpty);
+  /** The row actions, shown behind a "⋮" button and as the row's context menu. */
+  protected readonly rowMenu = contentChild(HlmDataTableRowMenu);
 
   protected readonly loading = computed(() => this.data() == null);
   protected readonly clickable = computed(() => this.clickableRows() || !!this.rowLink());
