@@ -35,3 +35,29 @@ export class HlmDataTableCell {
 export class HlmDataTableEmpty {
   readonly template = inject(TemplateRef);
 }
+
+/**
+ * Context of the row menu template: the row. Typed loosely because a template
+ * can't infer the table's row type.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface DataTableRowMenuContext<T = any> {
+  $implicit: T;
+}
+
+/**
+ * The actions of a row, written once: `<ng-template hlmDataTableRowMenu let-row>
+ * <hlm-dropdown-menu>…hlmDropdownMenuItem buttons…</hlm-dropdown-menu></ng-template>`.
+ * The table shows the same menu behind a "⋮" button in a trailing column and
+ * as the context menu of the row (right click), so every action is reachable
+ * both ways. Use this instead of a hand-made actions column.
+ */
+@Directive({ selector: 'ng-template[hlmDataTableRowMenu]' })
+export class HlmDataTableRowMenu {
+  readonly template = inject<TemplateRef<DataTableRowMenuContext>>(TemplateRef);
+
+  /** Types the template's context for the compiler. */
+  static ngTemplateContextGuard(_dir: HlmDataTableRowMenu, ctx: unknown): ctx is DataTableRowMenuContext {
+    return true;
+  }
+}

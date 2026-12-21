@@ -215,8 +215,13 @@ columns: DataTableColumn<Invoice>[] = [
     <span hlmBadge>{{ row.status }}</span>
   </ng-template>
   <ng-template hlmDataTableEmpty>…an hlmEmpty with an action…</ng-template>
+  <ng-template hlmDataTableRowMenu let-row>
+    <hlm-dropdown-menu>…hlmDropdownMenuItem buttons for the row…</hlm-dropdown-menu>
+  </ng-template>
 </hlm-data-table>
 ```
+
+**Row actions are written once, with `hlmDataTableRowMenu`.** The table shows that menu behind a "⋮" button in a trailing column and as the context menu of the row (right click), so every action is reachable both ways. Any table with a three-dots menu does this; do not hand-make an actions column. Rows `menuFor` rejects get neither the button nor the context menu (the browser's own menu stays).
 
 | Input | Type | Default | |
 |---|---|---|---|
@@ -226,6 +231,7 @@ columns: DataTableColumn<Invoice>[] = [
 | `rowLink` | `(row) => string \| any[]` | `null` | Makes rows router links |
 | `clickableRows` | `boolean` | `false` | Hover style and keyboard focus for rows handled with `(rowClick)` |
 | `skeletonRows` | `number` | `5` | |
+| `menuFor` / `menuLabel` | `(row) => boolean` / `string` | all rows / `'Row actions'` | With an `ng-template hlmDataTableRowMenu`: which rows have actions, and the label of the "⋮" button |
 | `emptyTitle` / `emptyDescription` | `string` | `'No results'` / `''` | Default empty state; an `ng-template hlmDataTableEmpty` replaces it |
 | `sort` | `DataTableSort \| null` | `null` | Two-way (`[(sort)]`): `{ key, direction: 'asc' \| 'desc' }`; headers cycle asc → desc → none |
 | `manualSort` | `boolean` | `false` | Only report sort changes (the server sorts) |

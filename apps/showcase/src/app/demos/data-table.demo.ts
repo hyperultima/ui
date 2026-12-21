@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { HlmBadgeImports } from '@hyperultima/ui/badge';
 import { HlmButtonImports } from '@hyperultima/ui/button';
 import { type DataTableColumn, HlmDataTableImports } from '@hyperultima/ui/data-table';
+import { HlmDropdownMenuImports } from '@hyperultima/ui/dropdown-menu';
 import { HlmEmptyImports } from '@hyperultima/ui/empty';
 import { toast } from '@spartan-ng/brain/sonner';
 import type { Demo } from '../common/registry/registry';
@@ -115,6 +116,46 @@ class DataTableStatesDemo {
   }
 }
 
+/** Template of the "Row menu" example. */
+const menuTemplate = `
+<!-- One menu, two ways in: the "⋮" button of each row and a right click on it -->
+<hlm-data-table [data]="rows" [columns]="columns" [menuFor]="canEdit">
+  <ng-template hlmDataTableRowMenu let-row>
+    <hlm-dropdown-menu class="w-44">
+      <hlm-dropdown-menu-group>
+        <button hlmDropdownMenuItem (click)="open(row)">Open</button>
+        <button hlmDropdownMenuItem (click)="remind(row)">Send reminder</button>
+      </hlm-dropdown-menu-group>
+      <hlm-dropdown-menu-separator />
+      <button hlmDropdownMenuItem variant="destructive" (click)="remove(row)">Delete</button>
+    </hlm-dropdown-menu>
+  </ng-template>
+</hlm-data-table>
+`;
+
+/** data-table: the actions of a row behind "⋮" and in the row's context menu. */
+@Component({
+  imports: [HlmDataTableImports, HlmDropdownMenuImports],
+  template: menuTemplate,
+})
+class DataTableMenuDemo {
+  protected readonly rows = INVOICES.slice(0, 6);
+  protected readonly columns = COLUMNS;
+  /** Paid invoices have no actions here: no "⋮" and no context menu on them. */
+  protected readonly canEdit = (row: Invoice) => row.status === 'due';
+
+  /** Demo actions. */
+  protected open(row: Invoice) {
+    toast(`Open ${row.id}`);
+  }
+  protected remind(row: Invoice) {
+    toast(`Reminder sent for ${row.id}`);
+  }
+  protected remove(row: Invoice) {
+    toast(`Delete ${row.id}`);
+  }
+}
+
 export const demos: Demo[] = [
   {
     title: 'Sorting, paging, custom cells',
@@ -123,4 +164,5 @@ export const demos: Demo[] = [
     script: defaultScript,
   },
   { title: 'Loading and empty', component: DataTableStatesDemo, code: statesTemplate },
+  { title: 'Row menu and context menu', component: DataTableMenuDemo, code: menuTemplate },
 ];
