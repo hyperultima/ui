@@ -170,6 +170,23 @@ The contract (change it with `listPath`, `launchPath` and `map`):
 - Inputs: `logo`, `logoDark` (square icons without text, light and dark mode; `logoDark` defaults to `logo`), `appName` (shown as text beside the icon), `headline`, `tagline`, `features` (`{ title, description?, icon? }`; icons are your app's, default a tick), `footnote`, `title` (`Sign in`), `description`, `buttonLabel` (`Continue with SSO`), `loading` (disables the button and shows a spinner), `links` (`{ label, href, newTab? }`), `themeToggle` (true; uses `HlmThemeService`).
 - Output: `signIn`. Anything inside the element is projected under the button (a note, an error).
 
+## Sidebar layout
+
+The sidebar is Spartan's, drawn as a floating card by default. Pick another look once, for the whole app, with the provider:
+
+```ts
+import { provideHlmSidebarConfig } from '@hyperultima/ui/sidebar';
+
+// app.config.ts (optional; `variant` defaults to 'floating')
+provideHlmSidebarConfig({ variant: 'floating' }); // or 'inset' or 'sidebar'
+```
+
+- `floating` (default): the sidebar is a card, and the page area beside it is exactly window-high with two cards: the `<header>` (top bar) and the element right after it (the routed page, class `page-view`), which scrolls inside itself, on a backdrop (soft grey in light mode, the near-black page background in dark mode, so the cards stand out in both).
+- `inset`: Spartan's panel look. The page area is one rounded panel with 0.5rem around it, window-high, with the page scrolling inside it below the `<header>`.
+- `sidebar`: Spartan's plain look, with a normal scrolling page.
+- A `variant` input on a single `<hlm-sidebar>` still overrides the provider for that sidebar.
+- The menu entries get a highlight that slides to the active entry in every variant.
+
 ## Theme toggle
 
 `<hlm-theme-toggle>` is an icon button (monitor, sun or moon) with a System / Light / Dark menu, on top of `HlmThemeService` (`mode`, `isDark`, `set(mode)`). The service saves the choice in localStorage, puts the `dark` class on `<html>`, follows the OS in system mode and fades colours while switching.

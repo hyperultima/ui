@@ -1,6 +1,10 @@
 import { inject, InjectionToken, type ValueProvider } from '@angular/core';
 
+/** How the sidebar is drawn: `floating` (a card; the kit's default, with the card layout of the page area), `inset` or `sidebar` (Spartan's plain one) */
+export type HlmSidebarVariant = 'sidebar' | 'floating' | 'inset';
+
 export interface HlmSidebarConfig {
+  variant: HlmSidebarVariant;
   defaultOpen: boolean;
   sidebarWidth: string;
   sidebarWidthMobile: string;
@@ -13,6 +17,7 @@ export interface HlmSidebarConfig {
 }
 
 const defaultConfig: HlmSidebarConfig = {
+  variant: 'floating',
   defaultOpen: true,
   sidebarWidth: '16rem',
   sidebarWidthMobile: '18rem',

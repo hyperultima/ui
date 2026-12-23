@@ -11,9 +11,9 @@ import {
   type Signal,
   signal,
 } from '@angular/core';
-import { injectHlmSidebarConfig } from './hlm-sidebar.token';
+import { type HlmSidebarVariant, injectHlmSidebarConfig } from './hlm-sidebar.token';
 
-export type SidebarVariant = 'sidebar' | 'floating' | 'inset';
+export type SidebarVariant = HlmSidebarVariant;
 
 @Injectable({ providedIn: 'root' })
 export class HlmSidebarService {
@@ -25,7 +25,7 @@ export class HlmSidebarService {
   private readonly _open = signal<boolean>(this._config.defaultOpen);
   private readonly _openMobile = signal<boolean>(false);
   private readonly _isMobile = signal<boolean>(false);
-  private readonly _variant = signal<SidebarVariant>('sidebar');
+  private readonly _variant = signal<SidebarVariant>(this._config.variant);
   private _mediaQuery: MediaQueryList | null = null;
 
   public readonly open: Signal<boolean> = this._open.asReadonly();
