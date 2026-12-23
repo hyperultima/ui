@@ -5,7 +5,6 @@ import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideExternalLink } from '@ng-icons/lucide';
 import { HlmBadgeImports } from '@hyperultima/ui/badge';
-import { HlmBreadcrumbImports } from '@hyperultima/ui/breadcrumb';
 import { HlmButtonImports } from '@hyperultima/ui/button';
 import { HlmCardImports } from '@hyperultima/ui/card';
 import { HlmSkeletonImports } from '@hyperultima/ui/skeleton';
@@ -35,7 +34,6 @@ hlm('px-2 py-1', isActive && 'bg-primary', 'px-4'); // 'py-1 bg-primary px-4'`;
     NgIcon,
     CodeBlockComponent,
     HlmBadgeImports,
-    HlmBreadcrumbImports,
     HlmButtonImports,
     HlmCardImports,
     HlmSkeletonImports,
