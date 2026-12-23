@@ -112,3 +112,48 @@
     color 0.3s ease,
     border-color 0.3s ease !important;
 }
+
+/*
+ * Page transitions. An app turns them on with `provideRouter(routes, withViewTransitions())`
+ * and puts `.page-view` on the container that holds the routed page, so only that area
+ * animates and the shell (sidebar, top bar) stays still. It is a plain cross-fade with no
+ * movement, because the page's own entrance animation already moves; a second movement on
+ * the whole page makes the two fight. `normal` blending stops the default additive blend
+ * from flashing while both pages are visible.
+ */
+.page-view {
+  view-transition-name: page;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(page) {
+  animation-duration: 0.2s;
+}
+::view-transition-old(page),
+::view-transition-new(page) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(page) {
+  animation: 0.12s ease-out both hlm-page-out;
+}
+::view-transition-new(page) {
+  animation: 0.2s ease-out 0.04s both hlm-page-in;
+}
+@keyframes hlm-page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hlm-page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page),
+  ::view-transition-new(page) {
+    animation-duration: 1ms !important;
+  }
+}
