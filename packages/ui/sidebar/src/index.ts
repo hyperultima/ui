@@ -29,6 +29,7 @@ export * from './lib/hlm-sidebar-group';
 export * from './lib/hlm-sidebar-group-action';
 export * from './lib/hlm-sidebar-group-content';
 export * from './lib/hlm-sidebar-group-label';
+export * from './lib/hlm-sidebar-highlight';
 export * from './lib/hlm-sidebar-header';
 export * from './lib/hlm-sidebar-input';
 export * from './lib/hlm-sidebar-inset';
